@@ -49,7 +49,7 @@ CHIP_MAKERS = ("NVIDIA ", "AMD ", "Intel ")
 
 def _by_card_maker(gpu, name, profiles):
     """"EVGA GeForce RTX 3080" for a card with no profile of its own: its maker, then the chip's model.
-    The makers are profiles (models/gpu/maker), so the database carries them: a laptop's maker and the
+    The makers are profiles (gpu/maker, listed in OnSpec-models), so the database carries them: a laptop's maker and the
     chip's own aren't among them. The series (ROG, TUF, FTW3) takes the card's own profile."""
     maker = profiles.for_card_maker(gpu) if name and is_discrete(gpu) else None
     if not maker:

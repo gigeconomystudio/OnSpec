@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Headings on hardware the saved computers don't have: what the branch's review found."""
+import json
 import os
+import tempfile
 import unittest
 from dataclasses import replace
 
@@ -132,8 +134,17 @@ class ShareNameTests(unittest.TestCase):
 
 class CardMakerTests(unittest.TestCase):
     """A card without a profile of its own is still named for who made the card, not only the chip.
-    Who that is comes from the makers' list in models/, which the database carries: no list in code."""
-    MAKERS = ProfileSet(load_profiles(os.path.join(REPO, "profiles")) + load_profiles(os.path.join(REPO, "models", "gpu")))
+    Who that is comes from the makers' list in OnSpec-models, which the database carries: no list in code."""
+    LISTED = {"38/3842": ("EVGA", ["3842"]), "10/1043": ("ASUS", ["1043"]), "1d/1da2": ("Sapphire", ["1da2", "174b"])}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.listed = tempfile.mkdtemp(prefix="onspec-makers-")
+        for path, (name, ids) in cls.LISTED.items():
+            os.makedirs(os.path.dirname(os.path.join(cls.listed, "gpu", "maker", path)), exist_ok=True)
+            with open(os.path.join(cls.listed, "gpu", "maker", path + ".toml"), "w") as f:
+                f.write(f'schema = 1\nkind = "gpu"\nname = "{name}"\n[match]\nmaker = {json.dumps(ids)}\n')
+        cls.MAKERS = ProfileSet(load_profiles(os.path.join(REPO, "profiles")) + load_profiles(cls.listed))
 
     def title(self, profiles=None, **over):
         fields = dict(bus_id="0000:01:00.0", vendor_id="10de", device_id="2206", name="NVIDIA GeForce RTX 3080",
@@ -172,14 +183,13 @@ class CardMakerTests(unittest.TestCase):
             kind, back = index.match_from_key(key)
             self.assertEqual((kind, index.keys(kind, back)), ("gpu", [key]))
         self.assertEqual(index.profile_path("gpu", match), "gpu/maker/1d/1da2.toml")
-        self.assertEqual(validate_profiles(os.path.join(REPO, "models"), placed=True), [])
+        self.assertEqual(validate_profiles(self.listed, placed=True), [])
         ps = self.MAKERS
         card = Gpu(bus_id="x", vendor_id="10de", device_id="2206", subsystem_id="3842:3897")
         self.assertEqual(ps.for_card_maker(card).name, "EVGA")
         self.assertIn("gpu:maker:3842", ps.asked)                    # so the database is asked for it
         self.assertIsNone(ps.for_gpu(card))                          # a maker is never taken for a chip's profile
         self.assertIsNone(ps.for_gpu_card(card))
-        self.assertEqual(len(load_profiles(os.path.join(REPO, "models", "gpu"))), 16)
 
 
 if __name__ == "__main__":

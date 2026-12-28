@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "gigeconomystudio.onspec",
   "name": "OnSpec",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": "Gig Economy",
   "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Before you overclock, make sure you're OnSpec. Checks your settings against what your hardware is rated for.",

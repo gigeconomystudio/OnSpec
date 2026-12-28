@@ -96,8 +96,9 @@ reads.
 
 ## Makers' model lists
 
-`models/` holds name-only profiles written from makers' own lists by the tools in `tools/`
-(`tools/import-lenovo`): one per model, matched by machine type. They are published in the
-database with everything in `profiles/`, and a computer fetches only its own. They stay out of
-`profiles/` because the plugin reads all of that folder on every check. To add ratings to a listed
-model, move its file to the same path under `profiles/` and add them there.
+The makers' own lists of model names are in
+[OnSpec-models](https://github.com/gigeconomystudio/OnSpec-models), with the tools that write them:
+one name-only profile per model. They are published in the database with everything in `profiles/`,
+and a computer fetches only its own. They stay out of this repository because the plugin never
+reads them, and out of `profiles/` because the plugin reads all of that folder on every check. To
+add ratings to a listed model, add a profile at the same path under `profiles/` here.
