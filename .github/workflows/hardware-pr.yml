@@ -50,8 +50,8 @@ jobs:
         env:
           BRANCH: ${{ steps.drafts.outputs.branch }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Eric Michaud / Gig Economy"
+          git config user.email "368702741+gigeconomystudio@users.noreply.github.com"
           git switch -c "$BRANCH"
           git add profiles
           git commit -q -m "Draft profiles from hardware submission #$NUMBER"

@@ -44,8 +44,8 @@ jobs:
           start=$(git rev-parse HEAD)
           git diff -- profiles > "$RUNNER_TEMP/watch.patch"
           trap 'git rebase --abort 2>/dev/null || true; git reset -q --hard "$start"; git apply "$RUNNER_TEMP/watch.patch"' ERR
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Eric Michaud / Gig Economy"
+          git config user.email "368702741+gigeconomystudio@users.noreply.github.com"
           git add profiles
           git commit -q -m "Newest versions from makers' pages, $(date -u +%F)"
           for try in 1 2 3; do
@@ -63,8 +63,8 @@ jobs:
         if: steps.merge.outputs.merged != 'yes'
         run: |
           if git diff --quiet -- profiles; then echo "No new versions."; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Eric Michaud / Gig Economy"
+          git config user.email "368702741+gigeconomystudio@users.noreply.github.com"
           git switch -c "$BRANCH"
           git add profiles
           git commit -q -m "Newest versions from makers' pages, $(date -u +%F)"
