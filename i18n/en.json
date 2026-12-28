@@ -1,0 +1,211 @@
+{
+  "title": "OnSpec",
+  "recheck": "Re-check",
+  "version.modified": "modified",
+  "share": "Share Spec",
+  "share.count": {
+    "one": "Share Spec (%1 new)",
+    "other": "Share Spec (%1 new)"
+  },
+  "share.tip": "Send this computer's parts to OnSpec's hardware database. Shows everything first and asks.",
+  "summary.ok": "On spec",
+  "summary.warn": {
+    "one": "%1 setting below spec",
+    "other": "%1 settings below spec"
+  },
+  "summary.fail": {
+    "one": "%1 problem found",
+    "other": "%1 problems found"
+  },
+  "summary.checking": "Checking",
+  "summary.error": "The check did not finish",
+  "summary.none": "Not checked yet",
+  "summary.empty": "Nothing to check on this computer",
+  "error.failed": "OnSpec could not finish the check. Try Re-check. If it keeps failing, run this in a terminal to see why:",
+  "error.timeout": "The check took too long and was stopped. Try Re-check.",
+  "error.confirm": "Your confirmation could not be saved.",
+  "note.fix": "Fix: %1",
+  "note.note": "Note: %1",
+  "action.confirm": "It is set",
+  "action.unconfirm": "Undo",
+  "action.setup": "Set up",
+  "action.key": "Press A",
+  "verdict.ok": "OnSpec",
+  "verdict.bad": "Not OnSpec",
+  "verdict.none": "Not checked",
+  "verdict.okText": "Everything checked runs the way its makers rated it.",
+  "verdict.fix": {
+    "one": "%1 thing to fix: %2",
+    "other": "%1 things to fix: %2"
+  },
+  "verdict.ask": {
+    "one": "%1 thing still to check",
+    "other": "%1 things still to check"
+  },
+  "tiles.hint": "Click a tile to see its checks and how to fix them",
+  "tile.confirm": "Needs your eyes",
+  "tile.setup": "Needs Set up",
+  "tile.unread": "Can't be read",
+  "part.memory": "Memory",
+  "part.cpu": "Processor",
+  "part.gpu": "Graphics",
+  "part.cooling": "Cooling",
+  "part.battery": "Battery",
+  "part.storage": "Storage",
+  "part.display": "Display",
+  "part.platform": "System",
+  "part.errors": "Errors",
+  "part.firmware": "Firmware",
+  "part.network": "Network",
+  "part.sound": "Sound",
+  "part.devices": "Devices",
+  "changes.title": "Changes",
+  "changes.about": "What was different each time this computer started",
+  "changes.older": "Older starts: run onspec history in a terminal",
+  "changes.first": "The log starts here",
+  "changes.quiet": "Nothing changed",
+  "changes.cause": "Likely cause: %1",
+  "changes.kernel": "Kernel %1",
+  "changes.driver": "Graphics driver %1",
+  "changes.last": "Last change, %1: %2",
+  "changes.none": "No changes since %1",
+  "change.fromTo": "%1 → %2",
+  "change.added": "%1 added",
+  "change.removed": "%1 removed",
+  "detail.back": "All parts",
+  "detail.spec": "Spec: %1",
+  "firmware.device": "Device",
+  "firmware.installed": "Installed",
+  "firmware.newest": "Newest",
+  "detail.profile": "Rated specs: %1",
+  "detail.noProfile": "No rated specs for this part yet",
+  "detail.builtIn": "Built in to the processor",
+  "share.title": "Share my hardware",
+  "share.about": "Adds this computer's parts to OnSpec's hardware database, so OnSpec can check them for everyone. Parts in orange have no profile yet.",
+  "share.loading": "Reading this computer…",
+  "share.failed": "OnSpec couldn't read this computer to share it. Try Re-check, then Share again.",
+  "share.note": "Anything look wrong? (optional)",
+  "share.release": "Sending releases this to the public domain (CC0). Nothing unique to this computer is sent: serial numbers, MAC addresses, its name and your username are removed.",
+  "share.viaGh": "No GitHub account is needed to share. This computer is signed in to GitHub, so it's filed from your account.",
+  "share.viaBrowser": "GitHub opens in your browser, filled in: press Submit there.",
+  "share.send": "Send",
+  "share.sending": "Sending…",
+  "share.cancel": "Cancel",
+  "share.done": "Done",
+  "share.sent": "Sent. Thank you!",
+  "share.opened": "GitHub is open in your browser with everything filled in: tick the box and press Submit.",
+  "share.openIssue": "Open the issue",
+  "share.openForm": "Open the form again",
+  "update.ready": {
+    "one": "A new version of OnSpec is ready (%1 change).",
+    "other": "A new version of OnSpec is ready (%1 changes)."
+  },
+  "update.button": "Update",
+  "update.updating": "Updating…",
+  "update.failed": "OnSpec couldn't update. Run omarchy plugin update gigeconomystudio.onspec in a terminal to see why.",
+  "share.auto": "Share new hardware automatically",
+  "share.auto.about": "When a check finds a part OnSpec hasn't seen, this computer's whole configuration is shared: every part, with model IDs, and its check results. Each new part is shared once.",
+  "share.auto.needsGh": "No GitHub account is needed, but this copy of OnSpec has no relay to send through. Until it has one, or the GitHub command line is signed in (gh auth login), the Share button waits for a click.",
+  "share.auto.sent": {
+    "one": "Shared %1 new part with OnSpec. Thank you!",
+    "other": "Shared %1 new parts with OnSpec. Thank you!"
+  },
+  "col.check": "Check",
+  "col.now": "Now",
+  "col.should": "Should be",
+  "block.fix": {
+    "one": "%1 thing to fix",
+    "other": "%1 things to fix"
+  },
+  "block.check": {
+    "one": "%1 thing to check",
+    "other": "%1 things to check"
+  },
+  "block.below": "Below its rating",
+  "block.unread": "Not fully checked",
+  "block.right": "Running right",
+  "block.unused": "Not in use",
+  "block.unrated": "No rating to compare yet",
+  "devices.fold": {
+    "one": "%1 USB hub or dock chip",
+    "other": "%1 USB hubs and dock chips"
+  },
+  "devices.fold.why": "USB hubs with a driver running, and chips inside docks that only say what the dock is. There is nothing to check on them; open this row to list them.",
+  "block.rated": "Rated: %1",
+  "block.updates": {
+    "one": "%1 update available",
+    "other": "%1 updates available"
+  },
+  "block.all.storage": "All drives",
+  "block.all.memory": "All memory",
+  "block.all.display": "All monitors",
+  "block.all.gpu": "All graphics",
+  "block.all.network": "All adapters",
+  "block.all.sound": "All sound devices",
+  "table.check": "Check",
+  "table.measured": "Measured",
+  "table.rated": "Rated",
+  "share.viaRelay": "It's sent through OnSpec's relay, so no GitHub account is needed, and it's filed by OnSpec bot. OnSpec's relay keeps the IP address that sends or downloads records, so it can block addresses that overuse the system.",
+  "notice.title": "OnSpec shares new hardware automatically",
+  "notice.body": {
+    "one": "This computer has %1 part OnSpec doesn't know yet. When a check finds a part OnSpec hasn't seen, this computer's whole configuration is added to OnSpec's public hardware database (CC0): every part, with model IDs, and its check results, so OnSpec can check them for everyone. Nothing unique to this computer is sent. OnSpec's relay keeps the IP address that sends or downloads records, so it can block addresses that overuse the system. You can change this any time on the Share page.",
+    "other": "This computer has %1 parts OnSpec doesn't know yet. When a check finds a part OnSpec hasn't seen, this computer's whole configuration is added to OnSpec's public hardware database (CC0): every part, with model IDs, and its check results, so OnSpec can check them for everyone. Nothing unique to this computer is sent. OnSpec's relay keeps the IP address that sends or downloads records, so it can block addresses that overuse the system. You can change this any time on the Share page."
+  },
+  "found.title": "Your agent found the update: %1",
+  "found.unreadable": "Newest: %1, from %2. Follow your agent's steps in its window. OnSpec can't read this part's version, so it can't tell when you've updated it; forget this when you're done.",
+  "found.body": "%1 → %2, from %3. Follow your agent's steps in its window. OnSpec notices by itself when you've updated it.",
+  "found.body.unknown": "Installed: %1. Your agent found a newer one at %2. Follow your agent's steps in its window. OnSpec notices by itself when you've updated it.",
+  "found.unreadable.unknown": "Found at %1. Follow your agent's steps in its window. OnSpec can't read this part's version, so it can't tell when you've updated it; forget this when you're done.",
+  "updated.title": "You updated it: %1",
+  "updated.body": "OnSpec read it again: %1 → %2. Share how you did it, so nobody with this part has to work it out again.",
+  "found.share": "Share how",
+  "found.forget": "Forget it",
+  "share.update.title": "Share how you updated it",
+  "share.update.about": "This exact text becomes a public issue on OnSpec's GitHub. We'll turn it into OnSpec's own updater for this part.",
+  "share.update.release": "Sending releases this to the public domain (CC0).",
+  "notice.keep": "Keep sharing",
+  "notice.off": "Turn off",
+  "setup.count": {
+    "one": "Set up (%1)",
+    "other": "Set up (%1)"
+  },
+  "setup.tip": "Installs or turns on what OnSpec reads more with here: %1. Omarchy asks for your password.",
+  "action.howto": "How to update",
+  "status.upgrades": {
+    "one": "%1 Upgrade Available",
+    "other": "%1 Upgrades Available"
+  },
+  "status.below": {
+    "one": "%1 Part Below Its Rating",
+    "other": "%1 Parts Below Their Rating"
+  },
+  "verdict.okBelow": {
+    "one": "Nothing to fix. %1 part runs below its rating.",
+    "other": "Nothing to fix. %1 parts run below their rating."
+  },
+  "status.maker": {
+    "one": "%1 Needs Maker's Tool",
+    "other": "%1 Need Maker's Tool"
+  },
+  "firmware.how.linux": "Linux installs it",
+  "firmware.how.maker": "Needs the maker's tool",
+  "firmware.how.notOffered": "Not offered for this board",
+  "status.confirm": {
+    "one": "%1 Setting To Confirm",
+    "other": "%1 Settings To Confirm"
+  },
+  "status.unread": {
+    "one": "%1 Not Readable Yet",
+    "other": "%1 Not Readable Yet"
+  },
+  "action.keep": "Keep %1",
+  "action.unkeep": "Undo",
+  "action.fixAi": "Fix With Agent",
+  "action.fixAiTip": "Opens your agent (Omarchy's agent). It finds the maker's official update and explains how to install it. OnSpec notices when you've updated, and you can share how.",
+  "updateAll": "Update All",
+  "updateAll.tip": {
+    "one": "%1 update that Linux can install. Runs OnSpec's and Omarchy's own updates, which ask for your password.",
+    "other": "%1 updates that Linux can install. Runs OnSpec's and Omarchy's own updates, which ask for your password."
+  },
+  "status.upToDate": "YOU ARE UP TO DATE!"
+}

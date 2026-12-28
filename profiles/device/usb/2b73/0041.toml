@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# AlphaTheta's firmware change history for the DDJ-FLX10 lists
+# ver. 1.14 (July 31, 2025) as the newest. fwupd doesn't list the controller. Its USB release
+# number (bcdDevice) read 1.14 there too, the same numbering as AlphaTheta's versions. A
+# maintainer confirmed that reading on their own DDJ-FLX10 (2026-12-21).
+schema = 1
+kind = "device"
+name = "AlphaTheta DDJ-FLX10"
+
+[match]
+usb = ["2b73:0041"]
+
+[fixes]
+firmware = "No Linux updater exists. Connect the DDJ-FLX10 to a Windows or macOS computer and use AlphaTheta's Firmware Update Manager or the DDJ-FLX10 firmware from https://support.alphatheta.com; keep it powered and connected until it finishes."
+
+[facts.latest_firmware]
+value = "1.14"
+status = "claimed"
+source = "https://downloads.support.alphatheta.com/firmwares/dj-controllers/DDJ-FLX10/DDJ-FLX10-Firmware-Change-History-ver114-en.pdf"
+confirmations = 1
+checked = 2026-12-21
+
+[facts.installed_version_from]
+value = "usb-release"
+status = "confirmed"
+source = "https://downloads.support.alphatheta.com/firmwares/dj-controllers/DDJ-FLX10/DDJ-FLX10-Firmware-Change-History-ver114-en.pdf"
+confirmations = 1

@@ -1,0 +1,22 @@
+[
+ {
+  "name": "eDP-1",
+  "make": "Apple Computer Inc",
+  "model": "Apple Panel",
+  "width": 2560,
+  "height": 1600,
+  "refreshRate": 60.0,
+  "vrr": false,
+  "disabled": false,
+  "availableModes": [
+   "2560x1600@60.00Hz"
+  ],
+  "hardwareDetails": {
+   "backend": "drm",
+   "hdr": false,
+   "chroma": true,
+   "bt2020": false,
+   "vrrCapable": false
+  }
+ }
+]

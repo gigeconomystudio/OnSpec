@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# Apple's code for the MacBook Air (M1, 2020) is J313; its firmware names the board by that code.
+# Apple's firmware (iBoot) is updated only from macOS, so there is no version here to compare.
+schema = 1
+kind = "board"
+name = "MacBook Air (M1, 2020)"
+
+[match]
+vendor = "Apple Inc."
+name = "J313"

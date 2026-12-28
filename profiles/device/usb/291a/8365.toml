@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# The model is inferred from the product id matching Anker's model number A8365
+# (https://www.anker.com/products/a8365, read 2026-12-25). Check the hub's label.
+schema = 1
+kind = "device"
+name = "Anker 543 USB-C Hub (6-in-1, Slim)"
+
+[match]
+usb = ["291a:8365"]
+
+[fixes]
+firmware = "Anker updates the hubs its Dock Manager app supports (Windows and macOS). OnSpec couldn't confirm that it supports this one."

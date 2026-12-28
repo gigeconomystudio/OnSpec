@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T8152 in its device tree; models holds that number.
+# Apple calls its Neural Engine "dual 16-core".
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M6"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [33106]
+
+[facts.cores]
+value = ["2 super + 3 performance + 5 efficiency", "2 super + 4 performance + 6 efficiency"]
+status = "claimed"
+source = "https://www.apple.com/imac/specs/"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [10, 12]
+status = "claimed"
+source = "https://www.apple.com/imac/specs/"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 32
+status = "claimed"
+source = "https://www.apple.com/imac/specs/"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [16, 24, 32]
+status = "claimed"
+source = "https://www.apple.com/imac/specs/"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [153, 170]
+status = "claimed"
+source = "https://www.apple.com/imac/specs/"
+checked = 2026-12-25

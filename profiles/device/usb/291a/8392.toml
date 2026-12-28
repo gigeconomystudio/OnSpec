@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# The model is inferred from the product id matching Anker's model number
+# A8392. Check the dock's label.
+schema = 1
+kind = "device"
+name = "Anker 575 USB-C Docking Station (13-in-1)"
+
+[match]
+usb = ["291a:8392"]
+
+[fixes]
+firmware = "Anker's support article has the newest build and its updater, Synaptics VmmDPTool (Windows only). The build name is in the tool's Debug → FW version. OnSpec can't read it from Linux yet: it is in the dock's display chip, not in what the dock says over USB."
+
+# The firmware is for the dock's Synaptics VMM5310 display hub. Builds share the
+# version 5.07.108, so the build name is what tells them apart.
+[facts.latest_firmware]
+value = "A83C3_B1-260408"
+status = "claimed"
+source = "https://service.anker.com/article-description/What-to-do-if-the-monitor-screen-flickers-when-casting-from-the-Anker-575-USB-C-Docking-Station-13-in-1-A8392"
+confirmations = 0
+checked = 2026-12-20

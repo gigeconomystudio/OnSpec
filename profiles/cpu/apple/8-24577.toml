@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T6001 in its device tree; models holds that number and the first core's part number.
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M1 Max"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [24577, 40]
+
+[facts.cores]
+value = ["8 performance + 2 efficiency"]
+status = "claimed"
+source = "https://support.apple.com/en-us/111900"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [24, 32]
+status = "claimed"
+source = "https://support.apple.com/en-us/111900"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 16
+status = "claimed"
+source = "https://support.apple.com/en-us/111900"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [32, 64]
+status = "claimed"
+source = "https://support.apple.com/en-us/111900"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [400]
+status = "claimed"
+source = "https://support.apple.com/en-us/111900"
+checked = 2026-12-25

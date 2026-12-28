@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Seen inside a USB-C dock, on the Anker 575's own internal hub (2026-12-23). It has one interface, for media
+# buttons, and no sound card of its own. No maker publishes firmware for it, and fwupd's catalog has none. Its
+# USB release number differs between docks (0.04 and 0.05), which may mark the dock and not the firmware.
+schema = 1
+kind = "device"
+name = "Realtek media-button controller (inside a dock)"
+
+[match]
+usb = ["0bda:4ef0"]
+
+[facts.firmware_updates]
+value = "none"
+status = "observed"
+source = "OnSpec's search of makers' sites and fwupd's catalog, 2026-12-20"
+confirmations = 1
+checked = 2026-12-20

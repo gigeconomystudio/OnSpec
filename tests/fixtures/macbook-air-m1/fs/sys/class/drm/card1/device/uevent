@@ -1,0 +1,7 @@
+DRIVER=apple-drm
+OF_NAME=display-subsystem
+OF_FULLNAME=/soc/display-subsystem
+OF_COMPATIBLE_0=apple,display-subsystem
+OF_COMPATIBLE_N=1
+OF_ALIAS_0=disp0
+MODALIAS=of:Ndisplay-subsystemT(null)Capple,display-subsystem

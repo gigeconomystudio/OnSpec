@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# 8086:0dc5 is the Intel Ethernet Connection (23) I219-LM, the vPro models' Gigabit Ethernet in a
+# ThinkPad T14 Gen 4 (Intel) (Lenovo PSREF, 2026-12-22).
+schema = 1
+kind = "network"
+name = "Intel Ethernet Connection I219-LM (Gigabit)"
+
+[match]
+pci = ["8086:0dc5"]
+
+[facts.max_mbps]
+value = 1000
+status = "claimed"
+source = "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_4_Intel/ThinkPad_T14_Gen_4_Intel_Spec.pdf"
+confirmations = 0
+checked = 2026-12-22

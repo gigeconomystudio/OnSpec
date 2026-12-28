@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+"""Draw the panel's content to an image, off screen, with the current theme.
+
+    tools/preview-panel OUT.png [--report FILE] [--part cpu] [--error failed]
+                        [--busy] [--width 620] [--height N] [--move N]
+
+Without --report it draws this computer's own check. Prints QML warnings and
+exits 1 if there were any."""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+REPO = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+SHELL = """
+import QtQuick
+import Quickshell
+import qs.Commons
+import qs.Commons as Commons
+
+ShellRoot {
+  id: root
+  property var body
+  property int step: 0
+  FloatingWindow {
+    implicitWidth: frame.width
+    implicitHeight: frame.height
+    Rectangle {
+      id: frame
+      width: Style.space(@WIDTH@) + Style.spacing.popupPadding * 2
+      height: (root.body ? (@HEIGHT@ > 0 ? Style.space(@HEIGHT@) : root.body.implicitHeight) : 400) + Style.spacing.popupPadding * 2
+      color: Commons.Color.popups.background
+      Item { id: host; anchors.fill: parent; anchors.margins: Style.spacing.popupPadding }
+    }
+  }
+  Timer {
+    interval: 500; repeat: true; running: true
+    onTriggered: {
+      if (root.step === 0) {
+        var component = Qt.createComponent(@BODY@)
+        root.body = component.status === Component.Ready ? component.createObject(host, @PROPS@) : null
+        if (!root.body) { console.log("PREVIEW_ERROR " + component.errorString()); Qt.quit(); return }
+        root.body.anchors.fill = host
+      } else if (root.step === 1) {
+        for (var i = 0; i < @MOVES@; i++) root.body.moveRequested(@STEP@)
+      } else if (root.step === 2) {
+        frame.grabToImage(function(result) {
+          result.saveToFile(@OUT@)
+          console.log("PREVIEW_SAVED " + frame.width + "x" + frame.height)
+          Qt.quit()
+        })
+      }
+      root.step++
+    }
+  }
+}
+"""
+
+
+def main():
+    p = argparse.ArgumentParser(description="Draw OnSpec's panel to an image.")
+    p.add_argument("out")
+    p.add_argument("--report", help="a report from `onspec check --json` (default: run it now)")
+    p.add_argument("--part", default="", help="open this part, such as cpu or memory")
+    p.add_argument("--error", default="", choices=("", "failed", "timeout", "confirm"))
+    p.add_argument("--busy", action="store_true")
+    p.add_argument("--open-all", action="store_true", help="open every row")
+    p.add_argument("--notice", action="store_true", help="show the one-time automatic sharing notice")
+    p.add_argument("--auto-sent", action="store_true", help="show the Shared N new parts line")
+    p.add_argument("--update", default="", choices=("", "ready", "updating", "failed"),
+                   help="show the Update line in this state")
+    p.add_argument("--share", default="", choices=("", "loading", "ready", "sent", "opened"),
+                   help="open the Share page in this state")
+    p.add_argument("--width", type=int, default=620)
+    p.add_argument("--height", type=int, default=0, help="0 fits the content")
+    p.add_argument("--move", type=int, default=0, help="move the keyboard cursor this many tiles or rows")
+    args = p.parse_args()
+    if args.report:
+        with open(args.report) as f:
+            report = json.load(f)
+    else:
+        report = json.loads(subprocess.run([os.path.join(REPO, "bin", "onspec"), "check", "--json"],
+                                           capture_output=True, text=True, check=True).stdout)
+    props = {"report": None if args.error in ("failed", "timeout") else report, "error": args.error,
+             "busy": args.busy, "openPart": args.part, "program": "onspec"}
+    if args.open_all and report:
+        props["toggledRows"] = {r["id"]: True for r in report["results"]}
+    if args.notice:
+        props["autoShared"] = {"sent": False, "new": 6, "url": "", "reason": "notice"}
+    if args.auto_sent:
+        props["autoShared"] = {"sent": True, "new": 2, "url": "https://github.com/gigeconomystudio/OnSpec/issues/2",
+                               "reason": ""}
+    if args.update:
+        props["update"] = {"available": True, "behind": 3, "changes": ["Share page in the panel", "README", "Roadmap"],
+                           "error": ""}
+        props["updateState"] = "" if args.update == "ready" else args.update
+    if args.share:
+        share = json.loads(subprocess.run([os.path.join(REPO, "bin", "onspec"), "submit", "--json"],
+                                          capture_output=True, text=True, check=True).stdout)
+        props.update(openPart="share", shareState=args.share, share=None if args.share == "loading" else share,
+                     shareUrl="https://github.com/gigeconomystudio/OnSpec/issues/1" if args.share == "sent" else "")
+    omarchy = os.environ.get("OMARCHY_PATH", "/usr/share/omarchy")
+    with tempfile.TemporaryDirectory() as work:
+        for item in os.listdir(os.path.join(omarchy, "shell")):
+            if item != "shell.qml":
+                os.symlink(os.path.join(omarchy, "shell", item), os.path.join(work, item))
+        text = SHELL
+        for key, value in {"@WIDTH@": args.width, "@HEIGHT@": args.height, "@MOVES@": args.move, "@STEP@": "0, 1" if args.part else "1, 0",
+                           "@BODY@": json.dumps("file://" + os.path.join(REPO, "qml", "PanelBody.qml")),
+                           "@OUT@": json.dumps(os.path.abspath(args.out)), "@PROPS@": json.dumps(props)}.items():
+            text = text.replace(key, str(value))
+        with open(os.path.join(work, "shell.qml"), "w") as f:
+            f.write(text)
+        env = dict(os.environ, QT_QPA_PLATFORM="offscreen", QT_QUICK_BACKEND="software",
+                   QT_QPA_PLATFORMTHEME="", QT_STYLE_OVERRIDE="", OMARCHY_PATH=omarchy)
+        done = subprocess.run(["timeout", "20", "quickshell", "-p", work, "--no-color"],
+                              capture_output=True, text=True, env=env)
+    log = [line for line in (done.stdout + done.stderr).splitlines()
+           if "PREVIEW_" in line or "WARN" in line or "ERROR" in line]
+    print("\n".join(log))
+    return 0 if any("PREVIEW_SAVED" in x for x in log) and not any(REPO in x for x in log) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

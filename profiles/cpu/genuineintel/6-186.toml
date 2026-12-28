@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# Memory limits and TjMax from Intel's specification page, read 2026-12-22. Intel rates each
+# memory type separately; its LPDDR5/x figure covers both, and SMBIOS reports LPDDR4X as LPDDR4.
+schema = 1
+kind = "cpu"
+name = "Intel Core i5-1345U (13th gen, Raptor Lake-U)"
+
+[match]
+vendor = "GenuineIntel"
+family = 6
+models = [186]
+
+[facts.max_memory_mts_ddr5]
+value = 5200
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/232127/intel-core-i51345u-processor-12m-cache-up-to-4-70-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-22
+
+[facts.max_memory_mts_ddr4]
+value = 3200
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/232127/intel-core-i51345u-processor-12m-cache-up-to-4-70-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-22
+
+[facts.max_memory_mts_lpddr5]
+value = 6400
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/232127/intel-core-i51345u-processor-12m-cache-up-to-4-70-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-22
+
+[facts.max_memory_mts_lpddr4]
+value = 4267
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/232127/intel-core-i51345u-processor-12m-cache-up-to-4-70-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-22
+
+[facts.tjmax_c]
+value = 100
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/232127/intel-core-i51345u-processor-12m-cache-up-to-4-70-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-22

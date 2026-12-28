@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# The Lattice chip behind Intel's USB-IO bridge for the camera (LATT2021 in the ACPI tables; two users'
+# listings put it on the bridge's I2C, https://github.com/intel/ipu6-drivers/issues/48): it runs Lenovo's presence detection ("Computer Vision": wake on approach, lock on
+# leaving, for Windows Hello). Linux has no driver for it: the kernel lists LATT2021 only to ignore it
+# as a camera dependency (https://www.lkml.org/lkml/2022/11/6/283), and fwupd has no plugin for it.
+# Lenovo's "Computer Vision Firmware" updates it: the readme's 1.40 note fixes a yellow bang in the
+# "Lattice AI Device", and its version tool is Lattice's (lsccspi01w_version.exe, run on Windows).
+# The package installs only where the bridge (USB\VID_8086&PID_0B63) is: the chip is reached through
+# it. Its latest_firmware is that package's: FW 0027/1122 in package 1.40.605.1122 (2025-04-17), from
+# the readme's version table: the chip's own program, then its machine-learning model (FW 0027/1122 since package 1.39, 2023-10-10). Each package gets a new
+# readme URL, so no watch recipe: the checked date brings it back to a person after 90 days.
+schema = 1
+kind = "device"
+name = "Lattice presence-detection chip (Lenovo Computer Vision)"
+
+[match]
+acpi = ["LATT2021"]
+
+[fixes]
+firmware = "OnSpec can't read or update it from Linux yet, and Linux doesn't use it. On a ThinkPad, Lenovo's Computer Vision Firmware package for Windows (https://download.lenovo.com/pccbbs/mobiles/n3acv43w.html) shows its version and updates it; package 1.36 (FW 0024) fixed high power use with the feature off in the BIOS."
+
+[facts.firmware_updates]
+value = "maker-tool"
+status = "claimed"
+source = "https://download.lenovo.com/pccbbs/mobiles/n3acv43w.html"
+confirmations = 1
+checked = 2026-12-21
+
+[facts.latest_firmware]
+value = "0027/1122"
+label = "Lenovo Computer Vision Firmware 1.40.605.1122"
+status = "claimed"
+source = "https://download.lenovo.com/pccbbs/mobiles/n3acv43w.html"
+confirmations = 1
+checked = 2026-12-21

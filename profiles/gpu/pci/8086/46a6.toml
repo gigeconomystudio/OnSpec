@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# 8086:46a6 is Alder Lake-P's built-in graphics, seen in a ThinkPad X1 Carbon Gen 10 (subsystem
+# 17aa:22e7). The profile names the chip, not the laptop, so it has no subsystem: the same chip in
+# any maker's laptop matches it.
+schema = 1
+kind = "gpu"
+name = "Intel Iris Xe Graphics"
+
+[match]
+pci = ["8086:46a6"]
+
+# Intel's processor pages: "to use the Intel® Iris® Xe brand, the system must be populated with
+# 128-bit (dual channel) memory. Otherwise, use the Intel® UHD brand."
+[facts.single_channel_as]
+value = "Intel UHD Graphics"
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/226253/intel-core-i71280p-processor-24m-cache-up-to-4-80-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-22

@@ -1,0 +1,4 @@
+Connected to 00:00:00:00:00:00 (on wlp6s0)
+	freq: 5200.0
+	rx bitrate: 1441.3 MBit/s 160MHz HE-MCS 7 HE-NSS 2 HE-GI 0 HE-DCM 0
+	tx bitrate: 2268.5 MBit/s 160MHz HE-MCS 11 HE-NSS 2 HE-GI 1 HE-DCM 0

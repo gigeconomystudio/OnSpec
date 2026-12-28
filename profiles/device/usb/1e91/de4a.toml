@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# The dock's Thunderbolt controller is the Intel USB4 hub fwupd lists as "USB3.0 Hub"
+# (instance id TBT-005ade49: OWC's Thunderbolt vendor 005a, device de49), at 38.0 on
+# 2026-12-21; fwupd could install an update, but its catalog carries none for this dock.
+# OWC publishes no Thunderbolt firmware version. Its support page's only firmware download
+# (checked 2026-12-21) is "Support for OWC Innergize - Firmware Update (Windows / Mac via
+# Parallels) May 2023", for the dock's card reader (tbdock-gl3226), with no version number.
+schema = 1
+kind = "device"
+name = "OWC Thunderbolt Dock 96W"
+
+[match]
+usb = ["1e91:de4a"]
+fwupd = ["TBT-005ade49"]
+
+[fixes]
+firmware = "OWC's support page for the dock (https://eshop.macsales.com/support/owc-thunderbolt-dock) lists its firmware downloads; the newest is May 2023's, which adds OWC Innergize support and runs on Windows (or a Mac through Parallels). OWC publishes no Thunderbolt firmware version, and fwupd's catalog has none for this dock."
+
+[facts.firmware_updates]
+value = "maker-tool"
+status = "claimed"
+source = "https://eshop.macsales.com/support/owc-thunderbolt-dock"
+confirmations = 1
+checked = 2026-12-21

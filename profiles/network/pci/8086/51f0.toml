@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# Only names the part so far: add its rated specs before or after merging.
+schema = 1
+kind = "network"
+name = "Wi-Fi adapter (iwlwifi)"
+
+[match]
+pci = ["8086:51f0"]

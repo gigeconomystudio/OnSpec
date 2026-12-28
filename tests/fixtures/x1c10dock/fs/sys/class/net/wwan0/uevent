@@ -1,0 +1,3 @@
+DEVTYPE=wwan
+INTERFACE=wwan0
+IFINDEX=2

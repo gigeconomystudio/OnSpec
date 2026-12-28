@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# Realtek's product page for the chip (RTL8153B-VB-CG): "Integrated 10/100/1000M Ethernet
+# controller for USB 3.0 applications" (read 2026-12-21).
+schema = 1
+kind = "network"
+name = "Realtek RTL8153B USB gigabit adapter"
+
+[match]
+usb = ["0bda:8153"]
+
+[facts.max_mbps]
+value = 1000
+status = "claimed"
+source = "https://www.realtek.com/Product/Index?id=4078"
+confirmations = 0

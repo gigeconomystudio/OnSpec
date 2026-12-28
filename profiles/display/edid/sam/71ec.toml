@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# EDID code SAM:71ec seen on a US 32" curved Neo G8 (S32BG852NN), Ryzen 9 5900X desktop, 2026-12-18.
+schema = 1
+kind = "display"
+name = "Samsung Odyssey Neo G8 32\" (G85NB, S32BG85x)"
+
+[match]
+edid = ["SAM:71ec"]
+
+[facts.max_refresh_hz]
+value = 240
+status = "claimed"
+source = "https://www.samsung.com/us/computing/monitors/gaming/32-odyssey-neo-g8-4k-uhd-240hz-1ms-curved-gaming-monitor-ls32bg852nnxgo/"
+confirmations = 0
+
+[facts.native]
+value = "3840x2160"
+status = "claimed"
+source = "https://www.samsung.com/us/computing/monitors/gaming/32-odyssey-neo-g8-4k-uhd-240hz-1ms-curved-gaming-monitor-ls32bg852nnxgo/"
+confirmations = 1
+
+[fixes]
+rated_modes = "4K at 240 Hz needs the monitor's DisplayPort 1.4 input (it uses DSC); its two HDMI 2.1 inputs carry 4K up to 120 Hz. For 240 Hz, connect a DisplayPort cable to the graphics card."
+
+[[checklist]]
+id = "black_level"
+text = "Black level is set to Normal. The PC sends full-range RGB, so Low makes the picture look washed out."
+source = "https://www.samsung.com/us/support/answer/ANS00086623/"
+
+# Samsung's own 1012.0 firmware answers a DDC/CI request with its version, and this monitor did: 1012.0, 2026-12-25.
+[facts.installed_version_from]
+value = "samsung-ddc"
+status = "confirmed"
+source = "https://www.samsung.com/uk/support/model/LS32BG850NPXXU/"
+confirmations = 1
+
+[facts.latest_firmware]
+value = "1012.0"
+status = "claimed"
+source = "https://www.samsung.com/uk/support/model/LS32BG850NPXXU/"
+confirmations = 1
+checked = 2026-12-20
+
+[facts.latest_firmware.watch]
+url = "https://www.samsung.com/uk/support/model/LS32BG850NPXXU/"
+pattern = '"fileVersion":"([0-9.]+)","fileSize":"[0-9.]+","contentsTypeCode":"FM"'

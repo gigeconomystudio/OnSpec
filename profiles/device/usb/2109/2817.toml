@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# The hub chip inside many makers' hubs and docks. VIA Labs' download page offers firmware for evaluation
+# boards only and sends owners to the brand (https://www.via-labs.com/driver.php, read 2026-12-25).
+schema = 1
+kind = "device"
+name = "VIA Labs USB 2.0 hub"
+
+[match]
+usb = ["2109:2817"]
+
+[fixes]
+firmware = "This chip sits inside another maker's hub or dock. VIA Labs sends owners to that maker for firmware."

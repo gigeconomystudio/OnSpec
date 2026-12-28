@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T8142 in its device tree; models holds that number.
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M5"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [33090]
+
+[facts.cores]
+value = ["4 super + 6 efficiency"]
+status = "claimed"
+source = "https://www.apple.com/macbook-air/specs/"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [8, 10]
+status = "claimed"
+source = "https://www.apple.com/macbook-air/specs/"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 16
+status = "claimed"
+source = "https://www.apple.com/macbook-air/specs/"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [16, 24, 32]
+status = "claimed"
+source = "https://www.apple.com/macbook-air/specs/"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [153]
+status = "claimed"
+source = "https://www.apple.com/macbook-air/specs/"
+checked = 2026-12-25

@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+schema = 1
+kind = "network"
+name = "Intel Ethernet Controller I225-V (2.5GbE)"
+
+[match]
+pci = ["8086:15f3"]
+
+[facts.max_mbps]
+value = 2500
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/184676/intel-ethernet-controller-i225v/specifications.html"
+confirmations = 0
+
+[facts.known_issues]
+value = "Intel's errata: first-revision (v1) I225 chips can drop packets at 2.5 Gb/s with some switches; later revisions are not affected. If the link drops, try it at 1 Gb/s or a different switch."
+status = "claimed"
+source = "https://edc.intel.com/content/www/us/en/design/products-and-solutions/networking-and-io/ethernet-controller-i225/ethernet-controller-i225-public-external-specification-update/1.2/content/"
+confirmations = 0
+
+[fixes]
+firmware = "Leave it unless the network misbehaves. Intel says its firmware has to come from the board's maker, and that its own files can damage an adapter built in to a board."
+
+[facts.firmware_updates]
+value = "board-maker"
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/support/articles/000057261/ethernet-products/gigabit-ethernet-controllers-up-to-2-5gbe.html"
+confirmations = 0
+
+# Linux shows the NVM version through ethtool (igc), which OnSpec decodes: 1057 is 1.57.
+# No latest_firmware on purpose: no official source we could read gives one for this chip. 1.89 and
+# 1.94 images for it circulate unofficially, and the Dell page that said 1.94 can't be read to check.

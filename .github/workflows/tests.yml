@@ -1,0 +1,28 @@
+# Every push to main and every pull request: the engine's tests and the relay's.
+# The panel's QML tests need Omarchy's shell, so they skip here and run on an Omarchy PC.
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Engine and relay tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Profiles are valid
+        run: bin/onspec profiles validate

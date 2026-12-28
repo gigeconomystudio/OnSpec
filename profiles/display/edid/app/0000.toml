@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# The built-in panel of a MacBook Air (M1, 2020), which reads as maker APP, product 0000, "Apple
+# Panel". Other Apple Silicon Macs may read the same: seen on this one model so far (2026-12-24).
+# Apple's tech specs: 13.3-inch, 2560-by-1600 native resolution. Apple states no refresh rate.
+schema = 1
+kind = "display"
+name = "Apple built-in Retina display"
+
+[match]
+edid = ["app:0000"]
+
+[facts.native]
+value = "2560x1600"
+status = "claimed"
+source = "https://support.apple.com/en-us/111883"
+confirmations = 1
+checked = 2026-12-24

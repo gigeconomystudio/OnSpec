@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T8103 in its device tree; models holds that number and the first core's part number.
+# Apple states no memory bandwidth for the M1.
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M1"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [34, 33027]
+
+[facts.cores]
+value = ["4 performance + 4 efficiency"]
+status = "claimed"
+source = "https://support.apple.com/en-us/111883"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [7, 8]
+status = "claimed"
+source = "https://support.apple.com/en-us/111883"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 16
+status = "claimed"
+source = "https://support.apple.com/en-us/111883"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [8, 16]
+status = "claimed"
+source = "https://support.apple.com/en-us/111883"
+checked = 2026-12-25

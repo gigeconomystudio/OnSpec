@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# EDID maker LGD (LG Display), product 0x06F7: the 14" panel of a ThinkPad T14 Gen 4 (Intel). The
+# share carries no model name or resolution; Lenovo fits this model with 1920×1200, 2240×1400 or
+# 2880×1800 panels (PSREF, 2026-12-22). Only names the part so far: add rated specs.
+schema = 1
+kind = "display"
+name = "LG Display 14\" laptop panel (LGD 0x06F7)"
+
+[match]
+edid = ["lgd:06f7"]

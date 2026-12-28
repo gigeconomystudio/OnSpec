@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# ASUS ships the AURA controller's firmware inside BIOS updates (on the ROG STRIX
+# B550-I GAMING, BIOS 3702 "Updated AURA firmware to 0302"). OnSpec can't yet read its
+# version: the USB device's bcdDevice is not it.
+schema = 1
+kind = "device"
+name = "ASUS AURA lighting controller"
+
+[match]
+usb = ["0b05:1939"]
+
+[fixes]
+firmware = "It comes with the BIOS: updating the BIOS updates it."
+
+[facts.firmware_updates]
+value = "bios"
+status = "claimed"
+source = "https://www.asus.com/supportonly/ROG%20STRIX%20B550-I%20GAMING/HelpDesk_BIOS"
+confirmations = 1
+checked = 2026-12-20

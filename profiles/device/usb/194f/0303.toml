@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# A 1.14 update was offered through Universal Control and then pulled after
+# some units failed to update. Owners report 1.12 as current. 1.14 shipped in Universal Control 2.9
+# (2018) and was pulled: https://web.archive.org/web/20210301104513/https://answers.presonus.com/34581/cannot-update-audiobox-usb-96-firmware-v1-14
+schema = 1
+kind = "device"
+name = "PreSonus AudioBox USB 96"
+
+[match]
+usb = ["194f:0303"]
+
+[fixes]
+firmware = "PreSonus Universal Control (Windows or macOS) shows and installs AudioBox firmware."
+
+[facts.latest_firmware]
+value = "1.12"
+status = "observed"
+source = "PreSonus forum reports, read 2026-12-20"
+confirmations = 1
+checked = 2026-12-20

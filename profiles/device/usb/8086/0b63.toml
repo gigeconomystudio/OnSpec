@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# It names itself "MCHP USB Bridge" but is Intel's USB-IO bridge (La Jolla Cove Adapter): on
+# Linux, the kernel's own usb-ljca driver (mainline since 6.7) runs it, and it gives the camera's
+# sensors and a Lattice chip their GPIO, I2C and SPI. The driver reports no firmware version (a
+# 2024 patch to show it, ljca_version, wasn't merged; kernel 7.3 has none), and its USB release
+# number (10.02 on a ThinkPad X1 Carbon Gen 10) doesn't follow any published firmware numbering.
+# Lenovo's catalog for the X1 Carbon Gen 10 (https://download.lenovo.com/catalog/21CC_Win11.xml,
+# read 2026-12-21) has one package that installs only when this bridge (USB\VID_8086&PID_0B63) is
+# present: "Lenovo Computer Vision Firmware" (n3acv43w). It updates the Lattice chip behind the
+# bridge, not the bridge: its readme names the "Lattice AI Device" and its version tool is
+# Lattice's (lsccspi01w_version.exe). That chip has its own profile (lattice-presence-chip.toml).
+# Neither Lenovo nor Intel publishes firmware for the bridge itself, and fwupd's catalog has nothing
+# for it. On Linux the camera works through the kernel's IPU6 driver and libcamera (an OV2740
+# sensor on an X1 Carbon Gen 10, checked 2026-12-21).
+schema = 1
+kind = "device"
+name = "Intel USB-IO bridge for the camera (LJCA)"
+
+[match]
+usb = ["8086:0b63"]
+
+[fixes]
+firmware = "OnSpec can't read its firmware yet (the kernel's usb-ljca driver runs it), and no maker publishes updates for it. Lenovo's Computer Vision Firmware updates the Lattice chip behind it, which has its own row."
+
+[facts.firmware_updates]
+value = "none"
+status = "claimed"
+source = "https://download.lenovo.com/catalog/21CC_Win11.xml"
+confirmations = 1
+checked = 2026-12-21

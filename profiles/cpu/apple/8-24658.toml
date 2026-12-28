@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T6052 in its device tree; models holds that number.
+# Apple names the 36-core chip without splitting its cores.
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M5 Ultra"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [24658]
+
+[facts.cores]
+value = ["10 super + 20 performance", "36 cores"]
+status = "claimed"
+source = "https://www.apple.com/mac-studio/specs/"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [64, 80]
+status = "claimed"
+source = "https://www.apple.com/mac-studio/specs/"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 32
+status = "claimed"
+source = "https://www.apple.com/mac-studio/specs/"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [96, 256, 512]
+status = "claimed"
+source = "https://www.apple.com/mac-studio/specs/"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [1200]
+status = "claimed"
+source = "https://www.apple.com/mac-studio/specs/"
+checked = 2026-12-25

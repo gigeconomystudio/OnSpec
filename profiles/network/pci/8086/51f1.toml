@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# 8086:51f1 is Raptor Lake's CNVi Wi-Fi: the chip is in the chipset and a module adds the radio, and
+# the subsystem says which module. The share had none, so this is the chip-level profile. Lenovo's
+# only Intel module for the ThinkPad T14 Gen 4 (Intel) is the Wi-Fi 6E AX211 (PSREF, 2026-12-22).
+schema = 1
+kind = "network"
+name = "Intel Raptor Lake CNVi Wi-Fi"
+
+[match]
+pci = ["8086:51f1"]

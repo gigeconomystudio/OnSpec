@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# Apple's built-in 1 TB drive, soldered and on no PCIe slot. Its firmware comes with macOS updates.
+schema = 1
+kind = "storage"
+name = "Apple SSD AP1024Q (1 TB, built in)"
+
+[match]
+model = ["APPLE SSD AP1024Q"]

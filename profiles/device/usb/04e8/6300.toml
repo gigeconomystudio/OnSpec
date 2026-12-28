@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+schema = 1
+kind = "device"
+name = "Samsung Flash Drive"
+
+[match]
+usb = ["04e8:6300"]
+
+[fixes]
+firmware = "Samsung's firmware downloads are for its SSDs. Its Magician app (Windows and macOS) supports some USB flash drives, but OnSpec found no firmware published for them."
+
+# Samsung's download page lists SSD firmware only: https://semiconductor.samsung.com/consumer-storage/support/tools/
+[facts.firmware_updates]
+value = "none"
+status = "observed"
+source = "OnSpec's search of Samsung's site and fwupd's catalog, 2026-12-25"
+confirmations = 1
+checked = 2026-12-25

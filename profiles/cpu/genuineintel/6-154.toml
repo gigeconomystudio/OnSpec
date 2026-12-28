@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# Memory limits and TjMax from Intel's specification page, read 2026-12-21. Intel
+# rates each memory type separately. SMBIOS has no LPDDR4X type, so firmware reports
+# LPDDR4X as LPDDR4: max_memory_mts_lpddr4 carries Intel's LPDDR4x figure.
+schema = 1
+kind = "cpu"
+name = "Intel Core i7-1280P (12th gen, Alder Lake-P)"
+
+[match]
+vendor = "GenuineIntel"
+family = 6
+models = [154]
+
+[facts.max_memory_mts_lpddr5]
+value = 5200
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/226253/intel-core-i71280p-processor-24m-cache-up-to-4-80-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-21
+
+[facts.max_memory_mts_lpddr4]
+value = 4267
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/226253/intel-core-i71280p-processor-24m-cache-up-to-4-80-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-21
+
+[facts.max_memory_mts_ddr5]
+value = 4800
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/226253/intel-core-i71280p-processor-24m-cache-up-to-4-80-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-21
+
+[facts.max_memory_mts_ddr4]
+value = 3200
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/226253/intel-core-i71280p-processor-24m-cache-up-to-4-80-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-21
+
+[facts.tjmax_c]
+value = 100
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/226253/intel-core-i71280p-processor-24m-cache-up-to-4-80-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-21

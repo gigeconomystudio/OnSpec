@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Menu paths follow the ASUS ROG STRIX B550-I BIOS manual (E17670):
+# https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B550-I_GAMING/E17670_ROG_STRIX_B550-I_BIOS_manual_EM_WEB.pdf
+schema = 1
+kind = "board"
+name = "ASUS ROG STRIX B550-I GAMING"
+
+[match]
+vendor = "ASUSTeK COMPUTER INC."
+name = "ROG STRIX B550-I GAMING"
+
+[fixes]
+docp = "BIOS (F7 Advanced Mode) → Ai Tweaker → Ai Overclock Tuner → D.O.C.P., then pick the kit's profile in the D.O.C.P. item below it."
+fclk = "BIOS (F7 Advanced Mode) → Ai Tweaker → FCLK Frequency: set it to half the memory transfer rate (1800 MHz for DDR4-3600)."
+rebar = "BIOS (F7 Advanced Mode) → Advanced → PCI Subsystem Settings → Above 4G Decoding: Enabled, then Re-Size BAR Support: Auto (needs BIOS 1401 or newer, and CSM off)."
+csm = "BIOS (F7 Advanced Mode) → Boot → CSM (Compatibility Support Module) → Launch CSM: Disabled."
+svm = "BIOS (F7 Advanced Mode) → Advanced → CPU Configuration → SVM Mode: Enabled."
+iommu = "BIOS (F7 Advanced Mode) → Advanced → AMD CBS → IOMMU: Enabled."
+cpb = "BIOS (F7 Advanced Mode) → Advanced → AMD CBS → Core Performance Boost: Auto."
+cstates = "BIOS (F7 Advanced Mode) → Advanced → AMD CBS → Global C-state Control: Auto."
+cppc = "BIOS (F7 Advanced Mode) → Advanced → AMD CBS → NBIO Common Options → SMU Common Options → CPPC CTRL: Auto or Enabled."
+pbo = "BIOS (F7 Advanced Mode) → Advanced → AMD CBS → NBIO Common Options → XFR Enhancement → Accept → Precision Boost Overdrive: Disabled. Newer BIOS versions may also list it under Advanced → AMD Overclocking."
+
+[facts.latest_bios]
+value = "4304"
+status = "claimed"
+source = "https://www.asus.com/supportonly/rog%20strix%20b550-i%20gaming/helpdesk_bios/"
+confirmations = 0
+checked = 2026-12-19
+
+[facts.latest_bios.watch]
+url = "https://www.asus.com/support/api/product.asmx/GetPDBIOS?website=global&model=ROG%20STRIX%20B550-I%20GAMING&cpu=&pdhashedid="
+pattern = '"Version"\s*:\s*"([0-9]+)"'
+
+# ASUS's download list for this board has Windows drivers for the I225-V and no firmware for it.
+[facts.network_firmware_updates]
+value = "none"
+status = "claimed"
+source = "https://www.asus.com/supportonly/rog%20strix%20b550-i%20gaming/helpdesk_download/"
+confirmations = 0
+checked = 2026-12-25
+
+# On BIOS 4304 the embedded controller reports 0 for the VRM temperature and
+# the VRM heatsink fan, even under load.
+[[bios]]
+version = "4304"
+
+[bios.facts.ignore_sensors]
+value = ["asusec/VRM", "asusec/VRM HS"]
+status = "observed"
+source = "Ryzen 9 5900X desktop, 2026-12-18"
+confirmations = 1

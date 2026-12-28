@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T6040 in its device tree; models holds that number.
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M4 Pro"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [24640]
+
+[facts.cores]
+value = ["8 performance + 4 efficiency", "10 performance + 4 efficiency"]
+status = "claimed"
+source = "https://support.apple.com/en-us/121555"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [16, 20]
+status = "claimed"
+source = "https://support.apple.com/en-us/121555"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 16
+status = "claimed"
+source = "https://support.apple.com/en-us/121555"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [24, 48, 64]
+status = "claimed"
+source = "https://support.apple.com/en-us/121555"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [273]
+status = "claimed"
+source = "https://support.apple.com/en-us/121555"
+checked = 2026-12-25

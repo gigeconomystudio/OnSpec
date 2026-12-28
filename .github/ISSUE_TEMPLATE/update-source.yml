@@ -1,0 +1,69 @@
+name: Update source
+description: Tell OnSpec where a part's newest firmware is published, or how it updates. OnSpec's "Suggest a source" button fills in the part.
+title: "Update source: "
+labels: ["update-source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. OnSpec only uses official sources: the maker's own site, the maker's own repository, a Linux distribution's packages (Arch or the AUR), or fwupd's catalog (LVFS). Forums, resellers and download mirrors help us look, but can't be the source.
+  - type: input
+    id: device
+    attributes:
+      label: Part
+      description: Its name as OnSpec shows it.
+    validations:
+      required: true
+  - type: input
+    id: match
+    attributes:
+      label: OnSpec's id for it
+      description: Filled in by the panel, such as "usb 1c75:0288". Leave it if you're not sure.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What the link is
+      options:
+        - The maker's page that lists the newest firmware
+        - The maker's updater or firmware download
+        - A Linux package that updates it (Arch repository or AUR)
+        - fwupd's catalog (LVFS)
+        - The maker's own code repository (GitHub, GitLab…)
+        - The maker says no firmware updates exist for it
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: The page itself, not a search result.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Newest version it shows
+      description: Exactly as written there, if it shows one.
+  - type: textarea
+    id: how
+    attributes:
+      label: How the update is installed
+      description: Windows or macOS only? A USB stick? A Linux command? Anything that saves the next person time.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checked
+      options:
+        - label: The link is the maker's own site or repository, a Linux distribution's package, or fwupd's catalog.
+          required: true
+        - label: I opened it, and it's for this exact part.
+          required: true
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Public domain
+      description: Where firmware is published is a fact that belongs to everyone, so this is released to the public domain like hardware submissions. https://creativecommons.org/publicdomain/zero/1.0/
+      options:
+        - label: I release this suggestion to the public domain (CC0 1.0)
+          required: true

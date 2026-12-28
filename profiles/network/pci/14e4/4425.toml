@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# The Wi-Fi 6 and Bluetooth chip of Apple's M1 Macs (driver brcmfmac). Apple's Wi-Fi
+# specifications list the MacBook Air (M1, 2020) at 802.11ax, 5 GHz, 80 MHz, 2 streams: 1200 Mb/s.
+schema = 1
+kind = "network"
+name = "Broadcom BCM4378 Wi-Fi 6 (Apple)"
+
+[match]
+pci = ["14e4:4425"]
+
+# Theoretical maximum for 2x2 Wi-Fi 6 at 80 MHz; real throughput is lower.
+[facts.max_mbps]
+value = 1200
+status = "claimed"
+source = "https://support.apple.com/guide/deployment/wi-fi-specifications-details-dep268652e6c/web"
+confirmations = 0
+checked = 2026-12-24

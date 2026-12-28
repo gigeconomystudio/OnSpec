@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T6032 in its device tree; models holds that number.
+# Apple names the 32-core chip without splitting its cores. 512 GB is from Apple's test footnotes (apple.com/mac-studio).
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M3 Ultra"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [24626]
+
+[facts.cores]
+value = ["20 performance + 8 efficiency", "32 cores"]
+status = "claimed"
+source = "https://support.apple.com/en-us/122211"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [60, 80]
+status = "claimed"
+source = "https://support.apple.com/en-us/122211"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 32
+status = "claimed"
+source = "https://support.apple.com/en-us/122211"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [96, 256, 512]
+status = "claimed"
+source = "https://support.apple.com/en-us/122211"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [819]
+status = "claimed"
+source = "https://support.apple.com/en-us/122211"
+checked = 2026-12-25

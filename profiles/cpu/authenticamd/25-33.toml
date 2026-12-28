@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+schema = 1
+kind = "cpu"
+name = "AMD Ryzen 9 5900X (Zen 3, Vermeer)"
+
+[match]
+vendor = "AuthenticAMD"
+family = 25
+models = [33]
+
+# amd.com refuses the weekly watch's robot. Both facts below were compared with AMD's product page
+# (Tjmax 90°C; DDR4 up to 3200 MT/s) on 2026-12-21; the watch stays quiet about the site for 90 days.
+[facts.max_memory_mts]
+value = 3200
+status = "claimed"
+source = "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900x.html"
+confirmations = 0
+checked = 2026-12-21
+
+[facts.tjmax_c]
+value = 90
+status = "claimed"
+source = "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900x.html"
+confirmations = 0
+checked = 2026-12-21
+
+# AMD does not publish this; reviewers report Zen 3 runs FCLK 1:1 with memory
+# by default up to DDR4-3600. Informational until three people confirm it.
+[facts.fclk_1to1_max_mts]
+value = 3600
+status = "observed"
+source = "https://www.tomshardware.com/features/ryzen-5000-ram-guide"
+confirmations = 0
+
+# OnSpec's own record, not AMD's: FCLK and the power limits were read through ZenSMU 0.13.17 on a
+# Ryzen 9 5900X in December 2026, check after check. OnSpec runs and offers ZenSMU only where this
+# fact is "tried" and confirmed; add it to another processor only after a trial recorded in
+# docs/zensmu-trials.md.
+[facts.zensmu]
+value = "tried"
+status = "confirmed"
+source = "https://github.com/gigeconomystudio/OnSpec/blob/main/docs/zensmu-trials.md"
+confirmations = 1

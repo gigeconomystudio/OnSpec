@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# Machine type 21HE is the ThinkPad T14 Gen 4 (Intel) (Lenovo PSREF, read 2026-12-22). Its DDR5
+# models carry soldered memory plus one SO-DIMM slot; they run DDR5 at 5200 MT/s, the CPU's limit.
+schema = 1
+kind = "board"
+name = "Lenovo ThinkPad T14 Gen 4 (Intel), 21HES9MD00"
+
+[match]
+vendor = "LENOVO"
+name = "21HES9MD00"

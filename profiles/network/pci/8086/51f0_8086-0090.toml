@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Intel's CNVi Wi-Fi on 12th-gen (Alder Lake) laptops shares PCI id 8086:51f0 across modules;
+# the subsystem says which. 8086:0090 is the AX211 160MHz ("Detected Intel(R) Wi-Fi 6E AX211
+# 160MHz" in the kernel log of a ThinkPad X1 Carbon Gen 10, 2026-12-21). Other modules on
+# 8086:51f0 keep the chip-level profile, wi-fi-adapter-iwlwifi.toml.
+schema = 1
+kind = "network"
+name = "Intel Wi-Fi 6E AX211"
+
+[match]
+pci = ["8086:51f0"]
+subsystem = ["8086:0090"]
+
+# Theoretical maximum for 2x2 Wi-Fi 6E at 160 MHz; real throughput is lower.
+[facts.max_mbps]
+value = 2402
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/204837/intel-wifi-6e-ax211-gig/specifications.html"
+confirmations = 0

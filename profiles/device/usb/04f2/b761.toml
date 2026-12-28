@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# The built-in camera of a ThinkPad T14 Gen 4 (Intel), made by Chicony. Lenovo offers 720p, 1080p
+# with IR, and 5 MP with IR cameras in this model (PSREF, 2026-12-22); the share doesn't say which.
+schema = 1
+kind = "device"
+name = "Chicony integrated camera (ThinkPad)"
+
+[match]
+usb = ["04f2:b761"]

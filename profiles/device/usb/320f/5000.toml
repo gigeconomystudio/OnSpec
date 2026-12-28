@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# 320f:5000 is Evision's generic keyboard controller, used by many brands. Seen in a Redragon K552P-KB (its
+# owner confirmed it, 2026-12-23); other brands' keyboards report the same id, so an update made for one
+# model must not be offered for another.
+# Its USB release number is its firmware version: Evision's own updater, in Redragon's K550 package, carries a
+# 320f:5000 image whose release number is 1.03 and names it so (read 2026-12-25, not run). Redragon offers
+# no firmware for the K552P-KB.
+schema = 1
+kind = "device"
+name = "Evision-based RGB keyboard (Redragon K552P-KB and others)"
+
+[match]
+usb = ["320f:5000"]
+
+[fixes]
+firmware = "Only use firmware its brand publishes for this exact model. Many keyboards share this controller, and another model's firmware can break it."
+
+[facts.installed_version_from]
+value = "usb-release"
+status = "confirmed"
+source = "https://redragonshop.com/pages/software"
+confirmations = 1

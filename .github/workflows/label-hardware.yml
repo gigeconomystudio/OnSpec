@@ -1,0 +1,31 @@
+# Share my hardware files issues titled "Hardware: …". Only maintainers can set
+# labels, so this labels them when they're opened: `hardware` always, and
+# `modified` when the share came from changed code, a commit GitHub's main
+# doesn't have, or names no commit to check (tools/label-modified reads the issue's OnSpec version; the
+# issue's text is never run).
+name: Label hardware submissions
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  label:
+    if: startsWith(github.event.issue.title, 'Hardware:')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.issue.number }}
+      REPO: ${{ github.repository }}
+    steps:
+      - run: gh issue edit "$NUMBER" --repo "$REPO" --add-label hardware
+      - uses: actions/checkout@v4
+      - name: Label shares from changed or unpublished code
+        run: |
+          gh issue view "$NUMBER" --repo "$REPO" --json body --jq .body > "$RUNNER_TEMP/body.md"
+          if [ "$(tools/label-modified "$RUNNER_TEMP/body.md")" = modified ]; then
+            gh label create modified --repo "$REPO" --color D93F0B \
+              --description "Shared from changed or unpublished OnSpec code, or code that can't be checked" --force
+            gh issue edit "$NUMBER" --repo "$REPO" --add-label modified
+          fi

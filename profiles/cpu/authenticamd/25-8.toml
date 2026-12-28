@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+schema = 1
+kind = "cpu"
+name = "AMD Ryzen Threadripper PRO 5000 WX-Series (Zen 3, Chagall)"
+
+# Family 25 model 8 is every processor of the series (5945WX to 5995WX): they share the sWRX8
+# socket, eight memory channels, DDR4-3200 and a 280 W limit, so one profile holds them all.
+[match]
+vendor = "AuthenticAMD"
+family = 25
+models = [8]
+
+# amd.com refuses the weekly watch's robot. The four facts below were compared with AMD's product
+# page for the 5995WX on 2026-12-27; the watch stays quiet about the site for 90 days.
+[facts.max_memory_mts]
+value = 3200
+status = "claimed"
+source = "https://www.amd.com/en/products/processors/workstations/ryzen-threadripper/5000-wx-series/amd-ryzen-threadripper-pro-5995wx.html"
+confirmations = 0
+checked = 2026-12-27
+
+[facts.tjmax_c]
+value = 95
+status = "claimed"
+source = "https://www.amd.com/en/products/processors/workstations/ryzen-threadripper/5000-wx-series/amd-ryzen-threadripper-pro-5995wx.html"
+confirmations = 0
+checked = 2026-12-27
+
+# How many memory channels the processor has. A stick in each is what its rated memory speed
+# and bandwidth assume: half of them filled moves about half the data.
+[facts.memory_channels]
+value = 8
+status = "claimed"
+source = "https://www.amd.com/en/products/processors/workstations/ryzen-threadripper/5000-wx-series/amd-ryzen-threadripper-pro-5995wx.html"
+confirmations = 0
+checked = 2026-12-27
+
+# The factory power limit of the sWRX8 socket is the processor's rated power itself, not the
+# 1.35 times a desktop socket allows. Read as 280 W through ZenSMU on a 5995WX at factory settings.
+[facts.power_limit_w]
+value = 280
+status = "claimed"
+source = "https://www.amd.com/en/products/processors/workstations/ryzen-threadripper/5000-wx-series/amd-ryzen-threadripper-pro-5995wx.html"
+confirmations = 0
+checked = 2026-12-27

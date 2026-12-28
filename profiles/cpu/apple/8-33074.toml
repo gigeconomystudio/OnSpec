@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T8132 in its device tree; models holds that number and the first core's part number.
+# The 8-core version is the two-port iMac's (support.apple.com/en-us/121556).
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M4"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [33074, 82]
+
+[facts.cores]
+value = ["4 performance + 4 efficiency", "4 performance + 6 efficiency"]
+status = "claimed"
+source = "https://support.apple.com/en-us/122209"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [8, 10]
+status = "claimed"
+source = "https://support.apple.com/en-us/122209"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 16
+status = "claimed"
+source = "https://support.apple.com/en-us/122209"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [16, 24, 32]
+status = "claimed"
+source = "https://support.apple.com/en-us/122209"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [120]
+status = "claimed"
+source = "https://support.apple.com/en-us/122209"
+checked = 2026-12-25

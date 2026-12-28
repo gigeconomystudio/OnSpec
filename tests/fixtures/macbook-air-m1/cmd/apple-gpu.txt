@@ -1,0 +1,1 @@
+cores=8 generation=G13G max_mhz=1278

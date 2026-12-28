@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Networking over a Thunderbolt cable between two computers: the kernel's thunderbolt-net driver
+# makes a virtual Ethernet interface (thunderbolt0, …) for Apple's ThunderboltIP protocol, which
+# Windows and macOS speak too. Linux's own description, under "Networking over Thunderbolt cable":
+# https://docs.kernel.org/admin-guide/thunderbolt.html (read 2026-12-21). sysfs shows it as a
+# Thunderbolt service with key "network" and protocol id 1 (version 1, revision 1, observed on a
+# ThinkPad X1 Carbon Gen 10 linked to a Mac, 2026-12-21).
+# It is no adapter and has no firmware of its own, so it gets no firmware row: the Thunderbolt
+# controller and retimer it runs on update through fwupd (the same page, "Upgrading NVM on
+# Thunderbolt device, host or retimer"), each on its own row. Its speed is the Thunderbolt link's,
+# which the two computers' ports decide, so no rated speed here.
+schema = 1
+kind = "network"
+name = "Thunderbolt networking (thunderbolt-net)"
+
+[match]
+thunderbolt = ["network:1"]

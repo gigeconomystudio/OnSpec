@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T6051 in its device tree; models holds that number.
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M5 Max"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [24657]
+
+[facts.cores]
+value = ["6 super + 12 performance"]
+status = "claimed"
+source = "https://www.apple.com/macbook-pro/specs/"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [32, 40]
+status = "claimed"
+source = "https://www.apple.com/macbook-pro/specs/"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 16
+status = "claimed"
+source = "https://www.apple.com/macbook-pro/specs/"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [36, 48, 64, 128]
+status = "claimed"
+source = "https://www.apple.com/macbook-pro/specs/"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [460, 614]
+status = "claimed"
+source = "https://www.apple.com/macbook-pro/specs/"
+checked = 2026-12-25

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# The ThinkPad X1 Carbon Gen 10's fingerprint reader. fwupd lists it twice under this USB
+# id: "Prometheus" (its firmware, which fwupd's catalog carries) and "Prometheus (IOTA
+# Config)" (its configuration). fwupd installs its updates: Update → Firmware in Omarchy.
+schema = 1
+kind = "device"
+name = "Synaptics Prometheus fingerprint reader"
+
+[match]
+usb = ["06cb:00fc"]

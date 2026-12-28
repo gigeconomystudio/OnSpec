@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+schema = 1
+kind = "network"
+name = "Intel Wi-Fi 6 AX200"
+
+[match]
+pci = ["8086:2723"]
+
+# Theoretical maximum for 2x2 Wi-Fi 6 at 160 MHz; real throughput is lower.
+[facts.max_mbps]
+value = 2402
+status = "claimed"
+source = "https://ark.intel.com/content/www/us/en/ark/products/189347/intel-wi-fi-6-ax200.html"
+confirmations = 0

@@ -1,0 +1,69 @@
+[
+ {
+  "name": "eDP-1",
+  "make": "California Institute of Technology",
+  "model": "0x1411",
+  "width": 3840,
+  "height": 2400,
+  "refreshRate": 60.0,
+  "vrr": false,
+  "disabled": false,
+  "availableModes": [
+   "3840x2400@60.00Hz"
+  ],
+  "hardwareDetails": {
+   "backend": "drm",
+   "hdr": true,
+   "chroma": true,
+   "bt2020": true,
+   "vrrCapable": true
+  }
+ },
+ {
+  "name": "DP-1",
+  "make": "LG Electronics",
+  "model": "LG HDR 4K",
+  "width": 0,
+  "height": 0,
+  "refreshRate": 60.0,
+  "vrr": false,
+  "disabled": true,
+  "availableModes": [
+   "3840x2160@30.00Hz",
+   "3840x2160@30.00Hz",
+   "3840x2160@29.97Hz",
+   "3840x2160@25.00Hz",
+   "3840x2160@24.00Hz",
+   "3840x2160@23.98Hz",
+   "2560x1440@59.95Hz",
+   "1920x1080@60.00Hz",
+   "1920x1080@60.00Hz",
+   "1920x1080@59.94Hz",
+   "1920x1080@50.00Hz",
+   "1920x1080@30.00Hz",
+   "1920x1080@29.97Hz",
+   "1600x900@60.00Hz",
+   "1280x1024@60.02Hz",
+   "1280x800@59.91Hz",
+   "1152x864@59.97Hz",
+   "1280x720@60.00Hz",
+   "1280x720@60.00Hz",
+   "1280x720@59.94Hz",
+   "1024x768@60.00Hz",
+   "800x600@60.32Hz",
+   "720x576@50.00Hz",
+   "720x480@60.00Hz",
+   "720x480@59.94Hz",
+   "640x480@60.00Hz",
+   "640x480@59.94Hz",
+   "640x480@59.94Hz"
+  ],
+  "hardwareDetails": {
+   "backend": "drm",
+   "hdr": false,
+   "chroma": true,
+   "bt2020": false,
+   "vrrCapable": false
+  }
+ }
+]

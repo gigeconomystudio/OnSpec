@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T6031 and T6034 in its device tree; models holds that number and the first core's part number.
+# Two chip ids: Linux lists T6031 as the 16-core chip and T6034 as the 14-core one.
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M3 Max"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [24625, 24628, 72]
+
+[facts.cores]
+value = ["10 performance + 4 efficiency", "12 performance + 4 efficiency"]
+status = "claimed"
+source = "https://support.apple.com/en-us/117737"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [30, 40]
+status = "claimed"
+source = "https://support.apple.com/en-us/117737"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 16
+status = "claimed"
+source = "https://support.apple.com/en-us/117737"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [36, 48, 64, 96, 128]
+status = "claimed"
+source = "https://support.apple.com/en-us/117737"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [300, 400]
+status = "claimed"
+source = "https://support.apple.com/en-us/117737"
+checked = 2026-12-25

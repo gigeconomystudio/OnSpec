@@ -1,0 +1,1 @@
+{"type": "a{sv}", "data": [{"percent_used": {"type": "y", "data": 1}, "media_errors": {"type": "t", "data": 0}, "avail_spare": {"type": "y", "data": 100}, "spare_thresh": {"type": "y", "data": 10}, "wctemp": {"type": "q", "data": 354}}]}

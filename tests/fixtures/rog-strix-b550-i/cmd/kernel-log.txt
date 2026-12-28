@@ -1,0 +1,6 @@
+NVRM: Xid (PCI): 31,
+NVRM: Xid (PCI): 31,
+NVRM: Xid (PCI): 31,
+NVRM: Xid (PCI): 31,
+iwlwifi 0000:00:00.0: loaded firmware version 77.3cda2a2c.0
+Bluetooth: hci0: Firmware Version: 193-33.24

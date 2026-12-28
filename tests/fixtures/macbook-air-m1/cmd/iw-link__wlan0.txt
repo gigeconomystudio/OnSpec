@@ -1,0 +1,4 @@
+Connected to 00:00:00:00:00:00 (on wlan0)
+	freq: 5200.0
+	rx bitrate: 1080.8 MBit/s
+	tx bitrate: 1200.9 MBit/s

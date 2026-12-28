@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# The whole version comes from the mouse's own read-only request (08 02 13 on its second HID interface, as
+# OpenLinkHub and ckb-next send it), which needs root: 1.18.42 on a mouse whose bcdDevice is 0112, read 2026-12-25.
+schema = 1
+kind = "device"
+name = "Corsair M65 RGB ULTRA"
+
+[match]
+usb = ["1b1c:1b9e"]
+
+[fixes]
+firmware = "Corsair's Firmware Update Utility runs in Chromium (https://www.corsair.com/firmware-updater/index.html) and shows the installed and newest versions; Corsair says it may work on Linux. iCUE (Windows or macOS) does the same."
+
+[facts.installed_version_from]
+value = "usb-release-hex"
+status = "confirmed"
+source = "https://github.com/jurkovic-nikola/OpenLinkHub"
+confirmations = 1
+
+[facts.latest_firmware]
+value = "1.18.42"
+status = "claimed"
+source = "https://www.corsair.com/firmware-storage/firmware/public/fw/m65-rgb-ultra_1b1c_1b9e.json"
+confirmations = 0
+checked = 2026-12-25
+
+# The file Corsair's updater reads; mapping.json beside it lists every device it covers.
+[facts.latest_firmware.watch]
+url = "https://www.corsair.com/firmware-storage/firmware/public/fw/m65-rgb-ultra_1b1c_1b9e.json"
+pattern = '"application"\s*:\s*"([0-9.]+)"'

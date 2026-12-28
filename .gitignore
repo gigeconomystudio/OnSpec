@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+
+# Working notes, and the relay's deploy files (per-account), stay out of the repository
+docs/superpowers/
+relay/.deploy.env
+relay/.deploy.toml
+relay/.wrangler/
+relay/node_modules/

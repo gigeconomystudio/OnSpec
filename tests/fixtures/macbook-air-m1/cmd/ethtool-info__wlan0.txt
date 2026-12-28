@@ -1,0 +1,2 @@
+driver: brcmfmac
+firmware-version: 01-b37727a5

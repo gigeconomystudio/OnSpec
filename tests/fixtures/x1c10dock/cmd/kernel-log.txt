@@ -1,0 +1,2 @@
+iwlwifi 0000:00:00.0: loaded firmware version 89.a67023b2.0
+Bluetooth: hci0: Firmware Version: 75-39.26

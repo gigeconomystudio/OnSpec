@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# The early-2023 wear problem was fixed in firmware before the 4 TB model
+# launched (October 2023), so no 4 TB firmware is listed as bad.
+schema = 1
+kind = "storage"
+name = "Samsung 990 PRO 4TB"
+
+[match]
+model = ["Samsung SSD 990 PRO 4TB", "Samsung SSD 990 PRO with Heatsink 4TB"]
+
+# Samsung's 990 PRO series brochure lists the 4 TB model with "PCIe Gen 4.0 x 4, NVMe 2.0". Its
+# download host answers the weekly watch's robot; news.samsung.com doesn't.
+[facts.pcie_gen]
+value = 4
+status = "claimed"
+source = "https://download.semiconductor.samsung.com/resources/brochure/990_PRO_Series_Brouchure_Web_Version_1.0.pdf"
+confirmations = 1
+
+[facts.pcie_width]
+value = 4
+status = "claimed"
+source = "https://download.semiconductor.samsung.com/resources/brochure/990_PRO_Series_Brouchure_Web_Version_1.0.pdf"
+confirmations = 1
+
+[facts.latest_firmware]
+value = "8B2QJXD7"
+status = "claimed"
+source = "https://semiconductor.samsung.com/consumer-storage/support/tools/"
+confirmations = 1
+checked = 2026-12-19
+
+[facts.latest_firmware.watch]
+url = "https://semiconductor.samsung.com/consumer-storage/support/tools/"
+pattern = 'Samsung_SSD_990_PRO_([0-9A-Z]{8})\.iso'

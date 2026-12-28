@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "gigeconomystudio.onspec",
+  "name": "OnSpec",
+  "version": "0.6.0",
+  "author": "Gig Economy",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "Before you overclock, make sure you're OnSpec. Checks your settings against what your hardware is rated for.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Panel.qml" },
+  "barWidget": {
+    "displayName": "OnSpec",
+    "description": "Shows whether this computer runs at its hardware's rated settings, and how to fix what doesn't.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

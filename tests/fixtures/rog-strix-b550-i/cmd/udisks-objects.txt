@@ -1,0 +1,1 @@
+{"type": "a{oa{sa{sv}}}", "data": [{"/org/freedesktop/UDisks2/drives/drive0": {"org.freedesktop.UDisks2.Drive": {"Model": {"type": "s", "data": "Samsung SSD 990 PRO 4TB"}}, "org.freedesktop.UDisks2.NVMe.Controller": {"SmartCriticalWarning": {"type": "as", "data": []}}}}]}

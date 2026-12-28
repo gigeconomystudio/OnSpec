@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T6050 in its device tree; models holds that number and the first core's part number.
+# Asahi's device list also gives chip id T6050 to two M5 Max MacBook Pros (K114c, K116c).
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M5 Pro"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [24656, 100]
+
+[facts.cores]
+value = ["5 super + 10 performance", "6 super + 12 performance"]
+status = "claimed"
+source = "https://www.apple.com/macbook-pro/specs/"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [16, 20]
+status = "claimed"
+source = "https://www.apple.com/macbook-pro/specs/"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 16
+status = "claimed"
+source = "https://www.apple.com/macbook-pro/specs/"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [24, 48, 64]
+status = "claimed"
+source = "https://www.apple.com/macbook-pro/specs/"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [307]
+status = "claimed"
+source = "https://www.apple.com/macbook-pro/specs/"
+checked = 2026-12-25

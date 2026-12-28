@@ -1,0 +1,7 @@
+DRIVER=aurora
+OF_NAME=gpu
+OF_FULLNAME=/soc/gpu@206400000
+OF_COMPATIBLE_0=apple,agx-t8103
+OF_COMPATIBLE_1=apple,agx-g13g
+OF_COMPATIBLE_N=2
+MODALIAS=of:NgpuT(null)Capple,agx-t8103Capple,agx-g13g

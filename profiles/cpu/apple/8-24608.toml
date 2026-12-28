@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Core counts, memory sizes and bandwidth are Apple's own, from its tech specs pages. Linux names
+# the chip T6020 in its device tree; models holds that number and the first core's part number.
+# Apple publishes no temperature limit or memory speed.
+schema = 1
+kind = "cpu"
+name = "Apple M2 Pro"
+
+[match]
+vendor = "Apple"
+family = 8
+models = [24608, 52]
+
+[facts.cores]
+value = ["6 performance + 4 efficiency", "8 performance + 4 efficiency"]
+status = "claimed"
+source = "https://support.apple.com/en-us/111340"
+checked = 2026-12-25
+
+[facts.gpu_cores]
+value = [16, 19]
+status = "claimed"
+source = "https://support.apple.com/en-us/111340"
+checked = 2026-12-25
+
+[facts.neural_cores]
+value = 16
+status = "claimed"
+source = "https://support.apple.com/en-us/111340"
+checked = 2026-12-25
+
+[facts.memory_gb]
+value = [16, 32]
+status = "claimed"
+source = "https://support.apple.com/en-us/111340"
+checked = 2026-12-25
+
+[facts.memory_gbps]
+value = [200]
+status = "claimed"
+source = "https://support.apple.com/en-us/111340"
+checked = 2026-12-25

@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# The 5G modem in a ThinkPad X1 Carbon Gen 10 (PCI 14c3:4d75, driver mtk_t7xx). ModemManager
+# reads its firmware (81600.0000.00.29.23.06_TM on 2026-12-21). fwupd doesn't list it.
+# Lenovo ships its firmware inside the Windows "Fibocom FM350 WWAN Driver" package; its
+# readme lists the firmware for each carrier: 81600.0000.00.29.23.06 with the carrier's suffix
+# (_GC generic, _TM T-Mobile, ...), except Verizon (.08_VZ) and SoftBank (.11_SB). Each new
+# package has a new readme URL, so a watch recipe can't follow it yet: Lenovo's catalog for
+# the X1 Carbon Gen 10 (https://download.lenovo.com/catalog/21CC_Win11.xml) names the current one.
+schema = 1
+kind = "network"
+name = "MediaTek T700 5G modem (Fibocom FM350-GL)"
+
+[match]
+pci = ["14c3:4d75"]
+
+# Fibocom's theoretical 5G NR Sub-6 peak: 4.67 Gb/s down (1.25 Gb/s up); real throughput is lower.
+[facts.max_mbps]
+value = 4670
+status = "claimed"
+source = "https://www.gsma.com/membership/resources/fibocom-launches-fm350-5g-module-with-intel-and-mediatek-to-inspire-new-5g-solutions-for-pc/"
+confirmations = 0
+checked = 2026-12-26
+
+[fixes]
+firmware = "Linux has no updater for this modem. Lenovo's Fibocom FM350 WWAN Driver package for Windows installs its firmware (https://download.lenovo.com/pccbbs/mobiles/nz8wn08w.html); Lenovo's Linux tool (https://github.com/lenovo/lenovo-wwan-unlock) only enables the modem."
+
+[facts.latest_firmware]
+value = "81600.0000.00.29.23.06"
+label = "Lenovo package 3.0.4.10"
+status = "claimed"
+source = "https://download.lenovo.com/pccbbs/mobiles/nz8wn08w.html"
+confirmations = 1
+checked = 2026-12-21

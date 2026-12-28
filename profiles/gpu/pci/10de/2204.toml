@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+schema = 1
+kind = "gpu"
+name = "NVIDIA GeForce RTX 3090"
+
+[match]
+pci = ["10de:2204"]
+
+[facts.pcie_gen]
+value = 4
+status = "claimed"
+source = "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/"
+confirmations = 1
+
+[facts.pcie_width]
+value = 16
+status = "claimed"
+source = "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/"
+confirmations = 1

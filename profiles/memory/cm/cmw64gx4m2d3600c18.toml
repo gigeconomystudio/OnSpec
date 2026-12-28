@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+schema = 1
+kind = "memory"
+name = "Corsair Vengeance RGB Pro 64GB (2 x 32GB) DDR4-3600 CL18"
+
+[match]
+part_number = ["CMW64GX4M2D3600C18"]
+
+[facts.rated_mts]
+value = 3600
+status = "claimed"
+source = "https://www.corsair.com/us/en/p/memory/cmw64gx4m2d3600c18/vengeance-rgb-pro-64gb-2-x-32gb-ddr4-dram-3600mhz-c18-memory-kit-black-cmw64gx4m2d3600c18"
+confirmations = 1
+
+[facts.rated_timings]
+value = "18-22-22-42"
+status = "claimed"
+source = "https://www.corsair.com/us/en/p/memory/cmw64gx4m2d3600c18/vengeance-rgb-pro-64gb-2-x-32gb-ddr4-dram-3600mhz-c18-memory-kit-black-cmw64gx4m2d3600c18"
+confirmations = 1
+
+[facts.rated_voltage]
+value = 1.35
+status = "claimed"
+source = "https://www.corsair.com/us/en/p/memory/cmw64gx4m2d3600c18/vengeance-rgb-pro-64gb-2-x-32gb-ddr4-dram-3600mhz-c18-memory-kit-black-cmw64gx4m2d3600c18"
+confirmations = 1

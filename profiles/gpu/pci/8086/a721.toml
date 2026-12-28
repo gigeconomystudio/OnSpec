@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# 8086:a721 is Raptor Lake-P's built-in graphics. Intel calls it Iris Xe Graphics with memory in
+# both channels and UHD Graphics with one (Intel's i5-1345U page and Lenovo's PSREF, 2026-12-22).
+# Seen in a ThinkPad T14 Gen 4 (subsystem 17aa:230e). The profile names the chip, not the laptop,
+# so it has no subsystem: the same chip in any maker's laptop matches it.
+schema = 1
+kind = "gpu"
+name = "Intel Iris Xe / UHD Graphics (Raptor Lake-P)"
+
+[match]
+pci = ["8086:a721"]
+
+# Intel's processor pages: "to use the Intel® Iris® Xe brand, the system must be populated with
+# 128-bit (dual channel) memory. Otherwise, use the Intel® UHD brand."
+[facts.single_channel_as]
+value = "Intel UHD Graphics"
+status = "claimed"
+source = "https://www.intel.com/content/www/us/en/products/sku/232127/intel-core-i51345u-processor-12m-cache-up-to-4-70-ghz/specifications.html"
+confirmations = 0
+checked = 2026-12-22

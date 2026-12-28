@@ -1,0 +1,46 @@
+name: Hardware submission
+description: Add your computer's parts to OnSpec's hardware database. Easiest from OnSpec's Share button or `onspec submit`, which fill this in.
+title: "Hardware: "
+labels: ["hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Serial numbers, MAC addresses and UUIDs are removed by `onspec submit`; check before sending if you fill this in by hand.
+  - type: textarea
+    id: parts
+    attributes:
+      label: Parts
+      description: Each part, and the profile it matched or "no profile yet".
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: profiles
+    attributes:
+      label: Draft profiles for parts without one
+      render: toml
+  - type: textarea
+    id: results
+    attributes:
+      label: Check results
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: OnSpec version
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: A spec sheet or manual link for a part, or what you'd correct.
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Public domain
+      description: Hardware facts belong to everyone. Everything in this submission, your notes included, is released to the public domain so anyone may use it. https://creativecommons.org/publicdomain/zero/1.0/
+      options:
+        - label: I release this hardware submission to the public domain (CC0 1.0)
+          required: true

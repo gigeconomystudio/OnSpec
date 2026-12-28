@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# A two-slot reader: Linux shows one drive per slot. In the Anker 575 dock it's the SD 3.0 and microSD 3.0
+# slots (2026-12-23). fwupd reads its version (genesys_gl32xx), but neither Genesys nor fwupd's catalog
+# has an update for it.
+# fwupd's plugin lists 05e3:0764, and LVFS publishes no firmware for it:
+# https://github.com/fwupd/fwupd/blob/main/plugins/genesys-gl32xx/genesys-gl32xx.quirk
+schema = 1
+kind = "device"
+name = "Genesys Logic SD / microSD card reader"
+
+[match]
+usb = ["05e3:0764"]
+
+[facts.firmware_updates]
+value = "none"
+status = "observed"
+source = "OnSpec's search of makers' sites and fwupd's catalog, 2026-12-20"
+confirmations = 1
+checked = 2026-12-20

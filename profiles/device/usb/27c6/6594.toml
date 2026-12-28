@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# The ThinkPad T14 Gen 4's match-on-chip fingerprint reader, in the power button (Lenovo PSREF,
+# 2026-12-22). libfprint's goodixmoc driver supports it (its udev hwdb lists 27C6:6594), and
+# fwupd's goodix_moc plugin updates its firmware: Update → Firmware in Omarchy.
+schema = 1
+kind = "device"
+name = "Goodix match-on-chip fingerprint reader"
+
+[match]
+usb = ["27c6:6594"]

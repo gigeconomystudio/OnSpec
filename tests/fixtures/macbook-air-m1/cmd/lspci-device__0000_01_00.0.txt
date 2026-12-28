@@ -1,0 +1,1 @@
+01:00.0 "Network controller" "Broadcom Inc. and subsidiaries" "BCM4378 802.11ax Dual Band Wireless Network Adapter" -r03 -p00 "Apple Inc." "Device 4378"

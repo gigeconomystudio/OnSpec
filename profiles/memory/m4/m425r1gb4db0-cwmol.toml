@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# Samsung publishes no page for this part. Its speed code CWM is DDR5-5600, and Lenovo's PSREF for
+# the ThinkPad T14 Gen 4 (Intel), where it was reported, says: "Installed memory is actually
+# DDR5-5600 but runs as DDR5-5200 due to platform limitation" (read 2026-12-22).
+schema = 1
+kind = "memory"
+name = "Samsung M425R1GB4DB0-CWM 8GB DDR5-5600 SO-DIMM"
+
+[match]
+part_number = ["M425R1GB4DB0-CWMOL"]
+
+[facts.rated_mts]
+value = 5600
+status = "claimed"
+source = "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_4_Intel/ThinkPad_T14_Gen_4_Intel_Spec.pdf"
+confirmations = 0
+checked = 2026-12-22

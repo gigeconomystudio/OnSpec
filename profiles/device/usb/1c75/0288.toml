@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# The original 32-key KeyStep calls itself "Arturia KeyStep 32" over USB. The
+# KeyStep mk2 is a different product with its own firmware.
+# Its installed version comes from MIDI's Universal Identity Request (F0 7E 7F 06 01 F7). The
+# reply ends with four version bytes; Arturia doesn't document their order, but the MiniLab mk
+# II's documented replies read them last to first, which gives 1.0.1.15 for 0F 01 00 01.
+schema = 1
+kind = "device"
+name = "Arturia KeyStep"
+
+[match]
+usb = ["1c75:0288"]
+
+[fixes]
+firmware = "Arturia's MIDI Control Center (Windows or macOS) shows the KeyStep's firmware and updates it. We found no working way to update it from Linux."
+
+[facts.latest_firmware]
+value = "1.1.0.28"
+status = "claimed"
+source = "https://www.arturia.com/support/downloads-manuals/product/keystep"
+confirmations = 1
+checked = 2026-12-20
+
+[facts.latest_firmware.watch]
+url = "https://www.arturia.com/de/products/hybrid-synths/keystep/resources"
+pattern = '"KeyStep Firmware","[^"]*","([0-9.]+)"'
+
+[facts.installed_version_from]
+value = "midi-identity-reversed"
+status = "confirmed"
+source = "https://github.com/mhugo/sysex"
+confirmations = 1

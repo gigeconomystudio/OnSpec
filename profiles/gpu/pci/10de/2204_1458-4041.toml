@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Gigabyte's support page lists BIOS F3 for this card ("fixes a TGP issue with
+# Silent BIOS while idle"); read through search results on 2026-12-20, because
+# the site refuses automated reads. TechPowerUp's VGA BIOS collection ties F3 to
+# 94.02.59.00.B6 (entry 236709) and subsystem 1458:4041 to GV-N3090AORUS X-24GD
+# (entry 231942).
+schema = 1
+kind = "gpu"
+name = "Gigabyte AORUS GeForce RTX 3090 XTREME 24G"
+
+[match]
+pci = ["10de:2204"]
+subsystem = ["1458:4041"]
+
+[fixes]
+firmware = "Optional: Gigabyte describes F3 as a fix for idle power on the card's Silent BIOS. This version number appears to be the Silent one, so don't compare it with the OC position. Gigabyte's updater runs on Windows; NVIDIA's nvflash runs on Linux, but Gigabyte gives no instructions for it. First check that the card's label says GV-N3090AORUS X-24GD."
+
+[facts.latest_firmware]
+value = "94.02.59.00.B6"
+label = "F3"
+status = "claimed"
+source = "https://www.gigabyte.com/Graphics-Card/GV-N3090AORUS-X-24GD/support"
+confirmations = 1
+checked = 2026-12-20

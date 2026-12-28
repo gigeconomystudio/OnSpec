@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Intel's USB4 retimer chip (Thunderbolt THUNDERBOLT\VEN_8087&DEV_15EE), which many Thunderbolt 4
+# laptops carry; its firmware comes from the laptop's maker. fwupd reads it through Thunderbolt
+# as "USB4 Retimer" (10.00 on a ThinkPad X1 Carbon Gen 10, 2026-12-21).
+# On the ThinkPad X1 Carbon Gen 10 (and X1 Yoga Gen 7), Lenovo updates it as a UEFI capsule
+# (firmware class GUID 7e5534a3-2069-414b-90b6-3e365d2ccd09, "UEFI Device Firmware", which counts
+# differently: 1.3.16.0). LVFS lists that capsule as "Lenovo ThinkPad X1 Carbon Gen 10 / X1 Yoga
+# Gen 7 Retimer Firmware" (com.lenovo.ThinkPadN3ATR.firmware), newest 1.3.16.0 (N3ATR06W) on
+# 2026-12-21, so there fwupd's catalog judges the capsule, and both readings are one row.
+# LVFS's page refuses robots, so no watch recipe.
+schema = 1
+kind = "device"
+name = "Intel USB4 retimer"
+
+[match]
+fwupd = ["THUNDERBOLT\\VEN_8087&DEV_15EE", "7e5534a3-2069-414b-90b6-3e365d2ccd09"]
+
+[fixes]
+firmware = "The computer's maker ships its firmware, usually through fwupd (Update → Firmware in Omarchy's menu) or with its BIOS updates."

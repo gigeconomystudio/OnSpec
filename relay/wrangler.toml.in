@@ -1,0 +1,55 @@
+# The relay's Cloudflare settings. The maintainers' deploy script (kept outside this repository)
+# fills in @KV_ID@, @D1_ID@ and @APP_ID@; deploy with the file it writes, not this one.
+name = "onspec-submit"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Cloudflare's own request logs stay off. The relay keeps its own private log instead (LOG, below).
+[observability]
+enabled = false
+
+[vars]
+REPO = "gigeconomystudio/OnSpec"
+DAILY_CAP = "50"
+# Hardware shares kept a day in the relay's own store (issues stop at DAILY_CAP; shares don't).
+STORE_CAP = "1000"
+# And from one network (an IPv4 address, or an IPv6 /64).
+NETWORK_CAP = "20"
+GITHUB_APP_ID = "@APP_ID@"
+# Where the profile database is served from; the relay passes its manifest through and logs the request.
+DATABASE_ORIGIN = "https://onspec-database.gigeconomystudio.workers.dev"
+
+# Fingerprints of parts lists (30 days) and today's issue count.
+[[kv_namespaces]]
+binding = "SEEN"
+id = "@KV_ID@"
+
+# The private log and the store of shares. The log: one row per request with the sender's address,
+# the time, what happened and the OnSpec version line, and one row per address per month counting
+# its database refreshes. For the maintainers' technical review only; never published. After a year
+# the daily schedule below deletes log rows and clears a kept share's address.
+[[d1_databases]]
+binding = "LOG"
+database_name = "onspec-relay-log"
+database_id = "@D1_ID@"
+
+# The Worker that serves the profile database, for passing its manifest on (see DATABASE_ORIGIN).
+[[services]]
+binding = "DATABASE"
+service = "onspec-database"
+
+[triggers]
+crons = ["17 3 * * *"]
+
+# A few submissions a minute per address, checked in memory.
+[[ratelimits]]
+name = "PER_ADDRESS"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }
+
+# The profile database's manifest (two requests per refresh), per address.
+[[ratelimits]]
+name = "MANIFEST_LIMIT"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }

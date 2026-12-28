@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# TTGK makes the chips in USB-C audio adapters; seen 2026-12-23 as a USB-C to XLR adapter plugged into
+# a dock's USB-C port (its owner confirmed it). USB vendor 3302 is Moondrop/TTGK, which publishes no
+# firmware for it, and fwupd's catalog has nothing for it. The chip looks like Realtek's: its audio
+# description carries Realtek's id, and it matches a TTGK device sold under Realtek's own USB id.
+schema = 1
+kind = "device"
+name = "TTGK USB-C audio adapter"
+
+[match]
+usb = ["3302:56d9"]
+
+[facts.firmware_updates]
+value = "none"
+status = "observed"
+source = "OnSpec's search of makers' sites and fwupd's catalog, 2026-12-20"
+confirmations = 1
+checked = 2026-12-20

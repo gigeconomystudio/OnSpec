@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Drafted from a hardware submission (released to the public domain, CC0).
+# Its EDID names it: maker "CSOT T3", model MNE007ZA1-4, 30 × 19 cm (the 14" 3840×2400 panel of a
+# ThinkPad X1 Carbon Gen 10). Its PNP id CSO is registered to someone else, so compositors call
+# its maker "California Institute of Technology". Only names the part so far: add rated specs.
+schema = 1
+kind = "display"
+name = "CSOT MNE007ZA1-4 14\" 3840×2400 panel"
+
+[match]
+edid = ["cso:1411"]

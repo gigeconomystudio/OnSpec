@@ -1,0 +1,82 @@
+2026-12-26T20:26:46-08:00 HOST kernel: [drm] [nvidia-drm] [GPU ID 0x00004100] Loading driver
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]: Hardware error from APEI Generic Hardware Error Source: 514
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]: It has been corrected by h/w and requires no further action
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]: event severity: corrected
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:  Error 0, type: corrected
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:  fru_text: PcieError
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   section_type: PCIe error
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   port_type: 1, legacy PCI end point
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   version: 0.2
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   command: 0x0407, status: 0x0010
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   device_id: 0000:41:00.0
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   slot: 0
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   secondary_bus: 0x00
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   vendor_id: 0x10de, device_id: 0x2204
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   class_code: 030000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   bridge: secondary_status: 0x0000, control: 0x0000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_cor_status: 0x00003000, aer_cor_mask: 0x00000000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_uncor_status: 0x00100000, aer_uncor_mask: 0x00100000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_uncor_severity: 0x00476030
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   TLP Header: 00000000 00000000 00000000 00000000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:  Error 1, type: corrected
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   section_type: PCIe error
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   port_type: 0, PCIe end point
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   version: 0.2
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   command: 0x0000, status: 0x0010
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   device_id: 0000:41:00.1
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   slot: 0
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   secondary_bus: 0x00
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   vendor_id: 0x10de, device_id: 0x1aef
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   class_code: 040300
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   bridge: secondary_status: 0x0000, control: 0x0000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_cor_status: 0x00003000, aer_cor_mask: 0x00000000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_uncor_status: 0x00100000, aer_uncor_mask: 0x00100000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_uncor_severity: 0x00476030
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   TLP Header: 00000000 00000000 00000000 00000000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:  Error 2, type: corrected
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   section_type: PCIe error
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   port_type: 1, legacy PCI end point
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   version: 0.2
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   command: 0x0407, status: 0x0010
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   device_id: 0000:41:00.0
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   slot: 0
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   secondary_bus: 0x00
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   vendor_id: 0x10de, device_id: 0x2204
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   class_code: 030000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   bridge: secondary_status: 0x0000, control: 0x0000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_cor_status: 0x00001000, aer_cor_mask: 0x00000000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_uncor_status: 0x00000000, aer_uncor_mask: 0x00100000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_uncor_severity: 0x00476030
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   TLP Header: 00000000 00000000 00000000 00000000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:  Error 3, type: corrected
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   section_type: PCIe error
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   port_type: 0, PCIe end point
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   version: 0.2
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   command: 0x0000, status: 0x0010
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   device_id: 0000:41:00.1
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   slot: 0
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   secondary_bus: 0x00
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   vendor_id: 0x10de, device_id: 0x1aef
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   class_code: 040300
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   bridge: secondary_status: 0x0000, control: 0x0000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_cor_status: 0x00001000, aer_cor_mask: 0x00000000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_uncor_status: 0x00000000, aer_uncor_mask: 0x00100000
+2026-12-26T20:26:46-08:00 HOST kernel: {1}[Hardware Error]:   aer_uncor_severity: 0x00476030
+2026-12-26T20:26:46-08:00 HOST kernel: AER: buffer overflow in recovery for 0000:40:01.1
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:  Error 0, type: corrected
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:  fru_text: PcieError
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   section_type: PCIe error
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   port_type: 4, root port
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   version: 0.2
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   command: 0x0407, status: 0x0010
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   device_id: 0000:40:01.1
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   slot: 0
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   secondary_bus: 0x41
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   vendor_id: 0x1022, device_id: 0x1483
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   class_code: 060400
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   bridge: secondary_status: 0x0000, control: 0x0012
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   aer_cor_status: 0x00000040, aer_cor_mask: 0x00000000
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   aer_uncor_status: 0x00000000, aer_uncor_mask: 0x04000000
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   aer_uncor_severity: 0x034f6030
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:   TLP Header: 00000000 00000000 00000000 00000000
+2026-12-26T20:26:46-08:00 HOST kernel: {2}[Hardware Error]:  Error 1, type: corrected

@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+"""Print `modified` when a hardware issue came from changed or unpublished OnSpec code.
+
+    tools/label-modified BODY_FILE
+
+The label workflow runs this with GITHUB_REPOSITORY set; it asks GitHub (gh api) whether main has
+the issue's commit. The issue's text is only read, never run."""
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "engine"))
+
+from onspec.verify import share_flags  # noqa: E402
+
+
+def on_main(commit):
+    """True when GitHub's main has the commit, False when not, None when GitHub doesn't know it."""
+    done = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/compare/{commit}...main",
+                           "--jq", ".status"], capture_output=True, text=True)
+    if done.returncode != 0:
+        return None
+    return done.stdout.strip() in ("identical", "ahead")
+
+
+with open(sys.argv[1]) as f:
+    if share_flags(f.read(), on_main):
+        print("modified")
