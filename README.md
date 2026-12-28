@@ -247,7 +247,11 @@ Noncommercial.
 ## Follow
 
 New versions, and what OnSpec finds on real hardware:
-[@gigeconomystudio on Instagram](https://www.instagram.com/gigeconomystudio/).
+[X](https://x.com/gigeconomyart) and
+[Instagram](https://www.instagram.com/gigeconomystudio/).
+
+By Gig Economy: [gigeconomy.art](https://gigeconomy.art) and
+[SoundCloud](https://soundcloud.com/gigeconomy).
 
 ## Licence
 
