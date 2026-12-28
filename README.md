@@ -246,12 +246,10 @@ Noncommercial.
 
 ## Follow
 
-New versions, and what OnSpec finds on real hardware:
-[X](https://x.com/gigeconomyart) and
-[Instagram](https://www.instagram.com/gigeconomystudio/).
+Follow for new versions, and what OnSpec finds on real hardware.
 
-By Gig Economy: [gigeconomy.art](https://gigeconomy.art) and
-[SoundCloud](https://soundcloud.com/gigeconomy).
+By Gig Economy/Eric Michaud: [gigeconomy.art](https://gigeconomy.art), [X](https://x.com/gigeconomyart),
+[Instagram](https://www.instagram.com/gigeconomystudio/) and [SoundCloud](https://soundcloud.com/gigeconomy).
 
 ## Licence
 
