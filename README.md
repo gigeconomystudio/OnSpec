@@ -16,6 +16,25 @@ OnSpec is a panel for the [Omarchy](https://omarchy.org) bar that checks whether
 - `onspec check` prints the same report in a terminal; `onspec setup` installs whichever of [OnSpec's default tools](#what-it-needs) this computer is missing.
 - `onspec verify` says whether this OnSpec is unmodified code that GitHub's main has, or lists the files that differ. Shares say how many files were changed, and the panel's version reads "modified" when any were.
 
+## What it checks
+
+OnSpec answers one question: is this computer getting the performance its parts are rated for, or
+does a setting need to change? It runs on Arch Linux with Omarchy (Hyprland), on desktops, laptops
+and workstations: AMD Ryzen and Threadripper, Intel, and Apple Silicon Macs.
+
+| Part | What OnSpec checks on Linux |
+| --- | --- |
+| Memory | Is the memory running at its rated speed, or is its XMP or DOCP profile off? Are the sticks in the right slots, and is every memory channel filled? On a Ryzen, does the Infinity Fabric clock (FCLK) match the memory 1:1? |
+| Processor | Factory power limits, boost on (Turbo Boost, Core Performance Boost), the modern frequency driver, deep idle states |
+| Graphics card | PCIe link speed and width against what the card and its slot can do, Resizable BAR on or off, the card's power limit |
+| Drives | NVMe and SATA health and wear, each NVMe drive's PCIe link, weekly SSD trimming (TRIM) |
+| Display | Is the monitor plugged into the graphics card? Its mode beside the refresh rate it is rated for, variable refresh (VRR) and HDR |
+| Network | Ethernet and Wi-Fi link speed, and a faster network port left unused |
+| Cooling | Processor temperature against its limit, and fans that aren't spinning |
+| Battery | A laptop battery's health against its design capacity, and its charge cycles |
+| System | Errors the hardware itself has logged (processor, memory, PCIe, drives), parts with no driver, UEFI, Secure Boot and TPM |
+| Firmware | The installed version beside the newest for the BIOS, processor microcode, graphics card, drives, network adapters, monitors, docks and USB devices, and how to update each from Linux (with fwupd where it works) |
+
 ## Try it
 
 Everything happens in Omarchy's own windows; no commands to type.
@@ -224,6 +243,11 @@ computer can be reproduced in the tests.
 Welcome. See `CONTRIBUTING.md` for what a pull request needs and the
 contributor agreement: contributions are published under PolyForm
 Noncommercial.
+
+## Follow
+
+New versions, and what OnSpec finds on real hardware:
+[@gigeconomystudio on Instagram](https://www.instagram.com/gigeconomystudio/).
 
 ## Licence
 
