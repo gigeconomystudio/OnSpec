@@ -14,7 +14,8 @@ def _on_usb(s, hw, profiles, versions):
     ident = usb_id(s)
     part = next((p for p in hw.parts if ident and p.usb_id == ident), None)
     profile = profiles.for_usb(ident) if ident else None
-    version = versions.get(ident) or (f"release {part.release}" if part and part.release else None)
+    # what the Firmware page shows for it, even when that is no number yet: its USB release isn't its firmware's
+    version = versions[ident] if ident in versions else (f"release {part.release}" if part and part.release else None)
     return (profile.name if profile else None), version
 
 

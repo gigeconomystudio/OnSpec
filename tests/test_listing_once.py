@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Each part is listed once, on the page it belongs to: a USB sound device on Sound, and a server
 board's remote-management display chip under Devices, not beside the graphics cards."""
+import os
 import unittest
 
 from onspec.checks import run_checks
 from onspec.detect import detect_all
-from onspec.model import Hardware, Part, SoundDevice
+from onspec.model import Firmware, Hardware, Part, SoundDevice, UsbDevice
 from onspec.profiles import ProfileSet, load_profiles
+from tests import REPO
 from tests.helpers import make_probe
 from tests.test_model_names import profiles as folder
 
@@ -42,6 +44,18 @@ class UsbSoundTests(unittest.TestCase):
         named = ProfileSet(load_profiles(folder({"device/usb/194f/0303.toml": BOX})))
         self.assertEqual(rows(Hardware(**self.HW), named)["sound.device:card4"].title,
                          "PreSonus AudioBox USB 96: used by Linux")
+
+    def test_a_version_the_firmware_page_cant_read_yet_is_not_replaced_by_the_usb_release(self):
+        """A keyboard whose firmware is asked over MIDI: until it answers, there is no number to show.
+        Its USB release number is not its firmware's version, and the Devices row never showed it."""
+        hw = Hardware(sound=[SoundDevice("card3", "usb", "Arturia KeyStep 32", "1c75", "0288", "USB-Audio", "K32")],
+                      parts=[Part("usb", "Arturia KeyStep 32", usb_id="1c75:0288", driver="snd-usb-audio", release="2.00")],
+                      firmware=Firmware(usb=[UsbDevice("3-4.2", "1c75", "0288", "Arturia", "Arturia KeyStep 32", "2.00")], fwupd=[]))
+        shipped = ProfileSet(load_profiles(os.path.join(REPO, "profiles")))
+        got = rows(hw, shipped)
+        self.assertEqual(got["firmware.usb:1c75:0288"].measured, "not read yet")
+        self.assertEqual((got["sound.device:card3"].title, got["sound.device:card3"].measured),
+                         ("Arturia KeyStep: used by Linux", "in use (USB-Audio)"))
 
     def test_a_usb_device_that_is_no_sound_card_is_untouched(self):
         hw = Hardware(sound=[], parts=self.HW["parts"])

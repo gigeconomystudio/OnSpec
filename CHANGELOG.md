@@ -2,6 +2,11 @@
 
 What changed in each version of OnSpec.
 
+## 0.6.3 (2026-12-28)
+
+- A USB sound device whose firmware version isn't read yet shows no version on the Sound page.
+  0.6.2 showed its USB release number there, which is not its firmware's version.
+
 ## 0.6.2 (2026-12-28)
 
 - A USB sound device is listed once, on the Sound page, with its name and version. It was also
