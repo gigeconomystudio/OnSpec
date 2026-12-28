@@ -6,12 +6,16 @@ from collections import Counter
 
 from onspec.checks.base import Status, result
 from onspec.checks.firmware import usb_versions
+from onspec.checks.sound import usb_id
 
 TITLES = {"keyboard": "Keyboard", "trackpad": "Trackpad", "touchscreen": "Touchscreen", "speakers": "Speakers",
           "headphones": "Headphone jack", "microphones": "Microphones", "camera": "Camera",
           "light_sensor": "Ambient light sensor", "fingerprint": "Fingerprint reader",
           "neural_engine": "Neural Engine", "video_decoder": "Video decoder", "secure_enclave": "Secure Enclave",
-          "sound": "Sound", "bluetooth": "Bluetooth", "usb_c": "USB-C ports"}
+          "sound": "Sound", "bluetooth": "Bluetooth", "usb_c": "USB-C ports",
+          "management_display": "Remote management display"}
+MANAGEMENT = ("The board's management controller has a display output of its own, so the computer's screen can "
+              "be seen from a remote console. It is not a graphics card, and nothing is drawn with it.")
 HAS_DRIVER = "Linux has a driver for it. OnSpec lists it but doesn't test it."
 NO_DRIVER = "No driver is running for it, so it can't be used."
 TOUCH_ID = {     # by the first word of what Omarchy's Mac support recorded: (measured, why, fix)
@@ -67,7 +71,8 @@ def checks(hw, profiles, confirmed):
     kernel = hw.platform.kernel
     firmware = {"camera": hw.firmware.apple.get("camera")}
     on_sound_page = {s.card_name for s in hw.sound if s.card_name}
-    parts = [p for p in hw.parts if not (p.kind == "sound" and p.name in on_sound_page)]
+    sound_on_usb = {usb_id(s) for s in hw.sound} - {None}                # each has its row on the Sound page
+    parts = [p for p in hw.parts if not (p.kind == "sound" and p.name in on_sound_page) and p.usb_id not in sound_on_usb]
     total, seen, out = Counter(p.kind for p in parts), Counter(), []
     for part in parts:
         if part.usb_id:
@@ -79,6 +84,8 @@ def checks(hw, profiles, confirmed):
         cid = f"devices.{part.kind}" + (f":{seen[part.kind]}" if several else "")
         title = TITLES[part.kind] + (f" {seen[part.kind]}" if several else "")
         why, fix = _about(HAS_DRIVER, part, kernel) if part.driver else NO_DRIVER, None
+        if part.kind == "management_display":
+            why = MANAGEMENT if part.driver else f"{MANAGEMENT} {NO_DRIVER}"
         name = part.name or (hw.firmware.bluetooth_adapter if part.kind == "bluetooth" else None)
         if name:
             title += f": {name}"

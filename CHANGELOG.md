@@ -2,6 +2,13 @@
 
 What changed in each version of OnSpec.
 
+## 0.6.2 (2026-12-28)
+
+- A USB sound device is listed once, on the Sound page, with its name and version. It was also
+  listed under Devices.
+- A server board's remote-management display chip (ASPEED) is listed under Devices. It was shown as
+  a graphics card, with graphics rows that didn't apply to it.
+
 ## 0.6.1 (2026-12-27)
 
 - The makers' lists of model names moved to their own repository,

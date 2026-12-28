@@ -94,6 +94,21 @@ def _soc_gpus(probe):
     return list(found.values())
 
 
+# Makers of server boards' management controllers, whose display output is for a remote console.
+MANAGEMENT_MAKERS = {"1a03"}        # ASPEED
+
+
+def management_displays(probe):
+    """(bus id, the PCI database's name) of each management controller's display output."""
+    out = []
+    for cls_path in sorted(probe.glob("/sys/bus/pci/devices/*/class")):
+        dev = os.path.dirname(cls_path)
+        vendor_id = pci_id(probe.read(f"{dev}/vendor"))
+        if (probe.read(cls_path) or "").strip().startswith("0x03") and vendor_id in MANAGEMENT_MAKERS:
+            out.append((os.path.basename(dev), _chip_name(probe, os.path.basename(dev), vendor_id)))
+    return out
+
+
 def detect_gpus(probe):
     nvidia = _nvidia_rows(probe)
     gpus = []
@@ -102,6 +117,8 @@ def detect_gpus(probe):
             continue
         dev = os.path.dirname(cls_path)
         bus_id = os.path.basename(dev)
+        if pci_id(probe.read(f"{dev}/vendor")) in MANAGEMENT_MAKERS:
+            continue            # a management controller's display output: listed under Devices (detect/parts.py)
         vram = probe.read(f"{dev}/mem_info_vram_total")
         row = nvidia.get(bus_id[-12:].lower(), {})
         vendor_id = pci_id(probe.read(f"{dev}/vendor"))

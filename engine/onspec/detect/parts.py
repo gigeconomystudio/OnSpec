@@ -163,6 +163,12 @@ def _usb(probe):
     return list(out.values())
 
 
+def _management(probe):
+    from onspec.detect.gpu import management_displays
+    return [Part("management_display", name, **_driver(probe, f"/sys/bus/pci/devices/{bus_id}"))
+            for bus_id, name in management_displays(probe)]
+
+
 def detect_parts(probe):
     return (_inputs(probe) + _device_tree(probe) + _cameras(probe) + _sound(probe) + _bluetooth(probe)
-            + _usb_c(probe) + _usb(probe))
+            + _management(probe) + _usb_c(probe) + _usb(probe))

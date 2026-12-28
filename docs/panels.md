@@ -86,7 +86,7 @@ The heading's specs, then the rows. Firmware named here sits under its part, and
 | Firmware | none: the full list | the computer's own, each drive, the Wi-Fi adapter | microcode, Bluetooth, graphics card, wired adapter, modem, monitor, USB devices, Secure Boot keys, a Mac's system, boot, graphics, display and camera firmware |
 | Network | kind, top speed | each adapter with its link and firmware | a faster port left unused |
 | Sound | how it connects (USB, PCI, a graphics card's HDMI), its codec | each device and whether Linux uses it | a device with no driver; one Linux leaves off on purpose is said, with the reason, and is no warning |
-| Devices | none: a plain list | | parts with no rating to compare: keyboard, trackpad, camera, Bluetooth, USB-C ports, USB devices, a Mac's built-in parts, and whether each has a driver |
+| Devices | none: a plain list | | parts with no rating to compare: keyboard, trackpad, camera, Bluetooth, USB-C ports, USB devices (a USB sound device is on Sound instead), a server board's remote-management display chip, a Mac's built-in parts, and whether each has a driver |
 
 A laptop's Cooling page is missing when Linux reads no fan or CPU temperature, as on a MacBook Air, which has no fan.
 

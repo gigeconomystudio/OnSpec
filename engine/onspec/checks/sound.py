@@ -1,13 +1,30 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Sound: does Linux use each sound device, and why not when it doesn't."""
 from onspec.checks.base import Status, result
+from onspec.checks.firmware import usb_versions
 
 
-def _device(s, hw):
-    cid, title = f"sound.device:{s.bus_id}", f"{s.name or 'Sound device'}: used by Linux"
+def usb_id(s):
+    """A USB sound device's id, "194f:0303": what its row under Devices would be listed by."""
+    return f"{s.vendor_id}:{s.device_id}" if s.bus == "usb" and s.vendor_id and s.device_id else None
+
+
+def _on_usb(s, hw, profiles, versions):
+    """(its profile's name, its version) for a USB sound device: it has this row and none under Devices."""
+    ident = usb_id(s)
+    part = next((p for p in hw.parts if ident and p.usb_id == ident), None)
+    profile = profiles.for_usb(ident) if ident else None
+    version = versions.get(ident) or (f"release {part.release}" if part and part.release else None)
+    return (profile.name if profile else None), version
+
+
+def _device(s, hw, profiles, versions):
+    sold, version = _on_usb(s, hw, profiles, versions)
+    cid, title = f"sound.device:{s.bus_id}", f"{sold or s.name or 'Sound device'}: used by Linux"
     if s.card or (s.driver and not s.cards_listed):
         named = s.driver and s.driver != "a driver"
-        return result(cid, title, Status.PASS, measured=f"in use ({s.driver})" if named else "in use",
+        return result(cid, title, Status.PASS,
+                      measured=", ".join(t for t in (f"in use ({s.driver})" if named else "in use", version) if t),
                       expected="in use", why="Linux has a sound card for it, so programs can play or record through it.")
     if s.skipped:
         on_usb = ", ".join(u.name for u in hw.sound if u.bus == "usb" and u.name)
@@ -27,4 +44,5 @@ def _device(s, hw):
 
 
 def checks(hw, profiles, confirmed):
-    return [_device(s, hw) for s in hw.sound]
+    versions = usb_versions(hw, profiles) if any(usb_id(s) for s in hw.sound) else {}
+    return [_device(s, hw, profiles, versions) for s in hw.sound]
